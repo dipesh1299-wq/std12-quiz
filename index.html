@@ -189,7 +189,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 10mm;
+      margin: 12mm 10mm 14mm 10mm;
     }
     @media print {
       html, body {
@@ -228,17 +228,17 @@
       }
       .print-page-border {
         position: fixed !important;
-        top: 0; left: 0; right: 0; bottom: 0;
-        border: 2px solid #1e293b;
+        top: -4mm; left: -2mm; right: -2mm; bottom: -4mm;
+        border: 2px solid #334155;
         pointer-events: none;
         z-index: 999;
       }
       .print-page-border.double-border {
-        border: 4px double #1e293b;
+        border: 4px double #334155;
       }
       .print-footer-fixed {
         position: fixed;
-        bottom: 2mm; left: 4mm; right: 4mm;
+        bottom: -1mm; left: 2mm; right: 2mm;
         font-size: 10px; color: #475569;
         display: flex; justify-content: space-between;
         border-top: 1px solid #cbd5e1; padding-top: 2px;
@@ -246,7 +246,7 @@
       }
     }
     #printArea { display: none; background: #fff; color: #0f172a; }
-    .print-content-wrap { position: relative; z-index: 1; padding: 6px 10px 18px; }
+    .print-content-wrap { position: relative; z-index: 1; padding: 14px 16px 26px 16px; }
     .print-header {
       border: 1.5px solid #0f172a; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px;
       background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -442,7 +442,23 @@
         <select id="adminChapter" onchange="populateDynamicSets()">
           <option value="1">પ્રકરણ 1: કમ્પોઝર (220 MCQs)</option>
           <option value="2">પ્રકરણ 2: CSS &amp; JavaScript (312 MCQs)</option>
+          <option value="3">પ્રકરણ 3: સરળ વેબસાઈટની રચના (312 MCQs)</option>
+          <option value="4">પ્રકરણ 4: ઈ-કૉમર્સનો પરિચય (456 MCQs)</option>
+          <option value="5">પ્રકરણ 5: એમ-કૉમર્સનો પરિચય (508 MCQs)</option>
+          <option value="6">પ્રકરણ 6: ઑબ્જેક્ટ આધારિત ખ્યાલો (504 MCQs)</option>
+          <option value="7">પ્રકરણ 7: જાવાના મૂળભૂત ખ્યાલો (48 MCQs)</option>
+          <option value="8">પ્રકરણ 8: જાવામાં ક્લાસ અને ઑબ્જેક્ટ (30 MCQs)</option>
+          <option value="9">પ્રકરણ 9: એરે અને સ્ટ્રિંગ (30 MCQs)</option>
+          <option value="10">પ્રકરણ 10: જાવામાં અપવાદ નિવારણ (Exception Handling) (20 MCQs)</option>
+          <option value="11">પ્રકરણ 11: ફાઈલ સંચાલન (File Handling) (20 MCQs)</option>
+          <option value="12">પ્રકરણ 12: LaTeX સાથે દસ્તાવેજ પ્રકાશન (20 MCQs)</option>
+          <option value="13">પ્રકરણ 13: અન્ય ઉપયોગી નિઃશુલ્ક ટૂલ્સ અને સેવાઓ (20 MCQs)</option>
+          <option value="1,2,3,4,5,6,7,8,9,10,11,12,13">સંપૂર્ણ અભ્યાસક્રમ: પ્રકરણ 1 થી 13 (2500 MCQs)</option>
           <option value="1,2">પ્રકરણ 1 + 2 મિક્સ (532 MCQs)</option>
+          <option value="1,2,3">પ્રકરણ 1 + 2 + 3 મિક્સ (844 MCQs)</option>
+          <option value="1,2,3,4">પ્રકરણ 1 થી 4 મિક્સ (1300 MCQs)</option>
+          <option value="1,2,3,4,5">પ્રકરણ 1 થી 5 મિક્સ (1808 MCQs)</option>
+          <option value="1,2,3,4,5,6">પ્રકરણ 1 થી 6 મિક્સ (2312 MCQs)</option>
         </select>
       </div>
     </div>
@@ -550,6 +566,17 @@
 
 <script src="ch1.js"></script>
 <script src="ch2.js"></script>
+<script src="ch3.js"></script>
+<script src="ch4.js"></script>
+<script src="ch5.js"></script>
+<script src="ch6.js"></script>
+<script src="ch7.js"></script>
+<script src="ch8.js"></script>
+<script src="ch9.js"></script>
+<script src="ch10.js"></script>
+<script src="ch11.js"></script>
+<script src="ch12.js"></script>
+<script src="ch13.js"></script>
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytyBD1zTcwa3hFYHUTDrnbkO3TS5_PY3Nviocie6ZQypro9Z6f07TUZWWmDS80GB1Evw/exec";
   const ADMIN_PIN = "1234";
@@ -559,7 +586,23 @@
   const CHAPTER_NAMES = {
     "1": "પ્રકરણ 1: કમ્પોઝરનો ઉપયોગ કરી HTML ફૉર્મની રચના",
     "2": "પ્રકરણ 2: કેસ્કેડિંગ સ્ટાઈલશીટ અને જાવાસ્ક્રિપ્ટ",
-    "1,2": "પ્રકરણ 1 અને 2 (મિક્સ ટેસ્ટ)"
+    "3": "પ્રકરણ 3: કમ્પોઝરનો ઉપયોગ કરી સરળ વેબસાઈટની રચના",
+    "4": "પ્રકરણ 4: ઈ-કૉમર્સનો પરિચય",
+    "5": "પ્રકરણ 5: એમ-કૉમર્સનો પરિચય",
+    "6": "પ્રકરણ 6: ઑબ્જેક્ટ આધારિત ખ્યાલો",
+    "7": "પ્રકરણ 7: જાવાના મૂળભૂત ખ્યાલો",
+    "8": "પ્રકરણ 8: જાવામાં ક્લાસ અને ઑબ્જેક્ટ",
+    "9": "પ્રકરણ 9: એરે અને સ્ટ્રિંગ",
+    "10": "પ્રકરણ 10: જાવામાં અપવાદ નિવારણ (Exception Handling)",
+    "11": "પ્રકરણ 11: ફાઈલ સંચાલન (File Handling)",
+    "12": "પ્રકરણ 12: LaTeX સાથે દસ્તાવેજ પ્રકાશન",
+    "13": "પ્રકરણ 13: અન્ય ઉપયોગી નિઃશુલ્ક ટૂલ્સ અને સેવાઓ",
+    "1,2,3,4,5,6,7,8,9,10,11,12,13": "સંપૂર્ણ અભ્યાસક્રમ (પ્રકરણ 1 થી 13 મિક્સ)"
+    "1,2": "પ્રકરણ 1 અને 2 (મિક્સ ટેસ્ટ)",
+    "1,2,3": "પ્રકરણ 1, 2 અને 3 (મિક્સ ટેસ્ટ)",
+    "1,2,3,4": "પ્રકરણ 1, 2, 3 અને 4 (મિક્સ ટેસ્ટ)",
+    "1,2,3,4,5": "પ્રકરણ 1 થી 5 (મિક્સ ટેસ્ટ)",
+    "1,2,3,4,5,6": "પ્રકરણ 1 થી 6 (મિક્સ ટેસ્ટ)"
   };
 
   const MODE_LABELS = {
@@ -572,15 +615,7 @@
 
   // Load questions dynamically from ch1.js, ch2.js (window.CHAPTER_BANK)
   function getQuestionsForActiveChapter() {
-    const bank = window.CHAPTER_BANK || {};
-    const chKey = String(cfg.activeChapters || "1");
-    if (chKey === "1,2") {
-      const q1 = (bank["1"] ? bank["1"].questions : []).map((it, i) => ({ ...it, id: "1_" + (i + 1) }));
-      const q2 = (bank["2"] ? bank["2"].questions : []).map((it, i) => ({ ...it, id: "2_" + (i + 1) }));
-      return q1.concat(q2);
-    }
-    const ch = bank[chKey] || bank["1"] || { questions: [] };
-    return (ch.questions || []).map((it, i) => ({ ...it, id: chKey + "_" + (i + 1) }));
+    return getPoolForChapterKey(cfg.activeChapters || "1");
   }
 
   let cfg = {
@@ -605,13 +640,15 @@
 
   function getPoolForChapterKey(chKey) {
     const bank = window.CHAPTER_BANK || {};
-    if (chKey === "1,2") {
-      const q1 = (bank["1"] ? bank["1"].questions : []).map((it, i) => ({ ...it, id: "1_" + (i + 1) }));
-      const q2 = (bank["2"] ? bank["2"].questions : []).map((it, i) => ({ ...it, id: "2_" + (i + 1) }));
-      return q1.concat(q2);
-    }
-    const ch = bank[chKey] || bank["1"] || { questions: [] };
-    return (ch.questions || []).map((it, i) => ({ ...it, id: chKey + "_" + (i + 1) }));
+    const keys = String(chKey || "1").split(",").map(s => s.trim()).filter(Boolean);
+    let combined = [];
+    keys.forEach(k => {
+      const ch = bank[k];
+      if (ch && ch.questions) {
+        combined = combined.concat(ch.questions.map((it, i) => ({ ...it, id: k + "_" + (i + 1) })));
+      }
+    });
+    return combined;
   }
 
   function renderManualPickerList() {
@@ -782,11 +819,7 @@
     const chKey = document.getElementById("adminChapter").value || "1";
     const bank = window.CHAPTER_BANK || {};
     let totalQ = 0;
-    if (chKey === "1,2") {
-      totalQ = ((bank["1"] ? bank["1"].questions.length : 0) + (bank["2"] ? bank["2"].questions.length : 0));
-    } else {
-      totalQ = bank[chKey] ? bank[chKey].questions.length : 0;
-    }
+    totalQ = getPoolForChapterKey(chKey).length;
     const sel = document.getElementById("adminQuestionMode");
     sel.innerHTML = `<option value="random_new">Random (અગાઉ ન પૂછાયેલા નવા પ્રશ્નો)</option>`;
     const setCount = Math.ceil(totalQ / 50);
