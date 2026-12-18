@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ધોરણ 12 કમ્પ્યુટર અધ્યયન - ઓનલાઈન MCQ ટેસ્ટ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Hind Vadodara', sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; padding-bottom: 90px;
+    }
+    header {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: var(--primary); color: #fff; font-weight: 700; width: 38px; height: 38px;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .brand-text h1 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 700; }
+    .brand-text p { margin: 0; font-size: 12px; color: var(--muted); }
+    .admin-btn {
+      background: #f8fafc; border: 1.5px solid var(--border); padding: 6px 12px;
+      border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 600; color: var(--text);
+    }
+    .admin-btn:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+    .container { max-width: 720px; width: 100%; margin: 20px auto; padding: 0 16px; flex: 1; }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); border: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block; background: #eff6ff; color: var(--primary); font-size: 12px;
+      font-weight: 600; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px;
+    }
+    .pill.off { background: #fef2f2; color: var(--danger); }
+    h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 18px; line-height: 1.5; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input[type="text"], input[type="number"], input[type="password"], select {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 15px; margin-bottom: 16px; outline: none; transition: 0.2s; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px;
+      font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .quiz-top {
+      display: flex; justify-content: space-between; align-items: center; font-size: 14px;
+      color: var(--muted); margin-bottom: 10px; font-weight: 600; gap: 8px; flex-wrap: wrap;
+    }
+    .timer-badge {
+      background: #f1f5f9; color: var(--text); padding: 4px 10px; border-radius: 8px;
+      font-weight: 700; border: 1px solid var(--border);
+    }
+    .timer-badge.urgent { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: 0.3s; }
+    .question-text { font-size: 18px; font-weight: 600; margin: 0 0 16px; line-height: 1.55; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 12px;
+      cursor: pointer; font-size: 16px; background: #fff; text-align: left; transition: 0.15s;
+      display: flex; align-items: center; gap: 10px; color: var(--text);
+    }
+    .opt:hover { border-color: var(--primary); background: #f8fafc; }
+    .opt.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+    .nav-row { display: flex; gap: 10px; margin-top: 20px; }
+    .error-box {
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 14px;
+      border-radius: 12px; font-size: 14px; font-weight: 600; margin-top: 14px; text-align: center; line-height: 1.5;
+    }
+    .jump-chip {
+      display: inline-block; background: #dc2626; color: #fff; padding: 3px 9px;
+      border-radius: 6px; font-size: 13px; margin: 4px 3px 0; cursor: pointer; font-weight: 700;
+    }
+    .palette-toggle {
+      margin-top: 16px; font-size: 13px; color: var(--primary); font-weight: 600;
+      cursor: pointer; text-align: center; text-decoration: underline;
+    }
+    .palette-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px;
+      margin-top: 12px; max-height: 180px; overflow-y: auto; padding: 8px;
+      background: #f8fafc; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .p-btn {
+      height: 36px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text);
+    }
+    .p-btn.done { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .p-btn.current { border: 2px solid var(--primary); box-shadow: 0 0 0 2px rgba(37,99,235,0.2); }
+    .info-box {
+      background: #fefce8; border: 1px solid #fde047; color: #854d0e; padding: 12px 14px;
+      border-radius: 12px; font-size: 14px; margin-bottom: 16px; line-height: 1.5;
+    }
+    .save-status {
+      font-size: 13px; text-align: center; margin-top: 10px; padding: 10px; border-radius: 10px;
+      background: #f0fdf4; color: #166534; font-weight: 600; border: 1px solid #bbf7d0;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+    .stat { background: #f8fafc; padding: 14px 10px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    .stat .val { font-size: 22px; font-weight: 700; display: block; }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+    .filter-row { display: flex; gap: 8px; margin-top: 14px; }
+    .f-btn {
+      flex: 1; padding: 8px 6px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .f-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .review-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px;
+      background: #fafafa; word-wrap: break-word;
+    }
+    .review-item.ok { border-left: 5px solid var(--success); }
+    .review-item.bad { border-left: 5px solid var(--danger); }
+    .hint { font-size: 13px; color: #334155; background: #f1f5f9; padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
+    .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .m-badge {
+      background: #f8fafc; border: 1px solid var(--border); padding: 4px 10px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; color: #334155;
+    }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 16px; }
+    @media (max-width: 480px) {
+      .row-2 { grid-template-columns: 1fr; gap: 0; }
+    }
+    .picker-box {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 16px;
+    }
+    .picker-list {
+      max-height: 290px; overflow-y: auto; border: 1px solid var(--border);
+      background: #fff; border-radius: 8px; padding: 6px; margin-top: 8px;
+    }
+    .picker-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px;
+      border-bottom: 1px solid #f1f5f9; font-size: 13px; cursor: pointer; line-height: 1.45;
+    }
+    .picker-item:last-child { border-bottom: none; }
+    .picker-item:hover { background: #eff6ff; }
+    .picker-item input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary);
+    }
+    .picker-ans { color: var(--success); font-weight: 600; font-size: 12px; display: block; margin-top: 2px; }
+    .picker-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+    .p-small-btn {
+      padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .p-small-btn:hover { background: #eff6ff; border-color: var(--primary); }
+    .grade-box {
+      text-align: center; padding: 12px; border-radius: 12px; font-weight: 700;
+      font-size: 16px; margin: 12px 0;
+    }
+    .grade-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .grade-mid { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .grade-low { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    @media print {
+      header, .admin-btn, footer, #adminScreen, #startScreen, #quizScreen, #resultScreen, #adminLoginScreen { display: none !important; }
+      #printArea { display: block !important; padding: 0; margin: 0; }
+      body { background: #fff; padding-bottom: 0; }
+    }
+    #printArea { display: none; background: #fff; color: #000; padding: 20px; max-width: 800px; margin: 0 auto; }
+    .print-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 16px; }
+    .print-q { margin-bottom: 12px; page-break-inside: avoid; font-size: 14px; }
+    .print-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-top: 4px; padding-left: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo.jpg" alt="શાળાનો લોગો" style="width:46px; height:46px; border-radius:10px; object-fit:contain; background:#fff; border:1px solid #e2e8f0; padding:2px;" onerror="this.style.display='none';" />
+    <div class="brand-text">
+      <h1 style="font-size:15px;">ધી બિરલા એન્ડ હરજીવનદાસ હાઈસ્કૂલ</h1>
+      <p>ધંધુકા • ધોરણ 12 કમ્પ્યુટર અધ્યયન (GSEB)</p>
+    </div>
+  </div>
+  <button class="admin-btn" onclick="openAdmin()">🔒 Admin</button>
+</header>
+
+<div class="container">
+  <!-- Start Screen -->
+  <div id="startScreen" class="card">
+    <span id="statusPill" class="pill">ગુજરાત રાજ્ય પાઠ્યપુસ્તક આધારિત</span>
+    <h2 id="chapTitle">પ્રકરણ 1: કમ્પોઝરનો ઉપયોગ કરી HTML ફૉર્મની રચના</h2>
+    <div class="meta-badges">
+      <span class="m-badge" style="background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;">કુલ ગુણ: <strong id="testLimitLabel">50</strong></span>
+      <span class="m-badge" id="setBadgeWrap" style="display:none;">સેટ: <strong id="setModeLabel"></strong></span>
+      <span class="m-badge" id="timerBadgeInfo">સમય: અમર્યાદિત</span>
+      <span class="m-badge" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">એક જ પ્રયાસ</span>
+    </div>
+
+    <!-- Closed Message -->
+    <div id="closedBanner" class="error-box hidden" style="margin-bottom:16px;">
+      અત્યારે આ ટેસ્ટ શિક્ષક દ્વારા બંધ રાખવામાં આવેલ છે. કૃપા કરીને સૂચના મુજબ ફરી પ્રયાસ કરો.
+    </div>
+
+    <!-- Auto-Resume Banner -->
+    <div id="resumeBox" class="info-box hidden">
+      <strong>તમારી અધૂરી ટેસ્ટ મળી છે!</strong><br/>
+      <span id="resumeInfo"></span>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="padding:10px; font-size:14px; flex:1;" onclick="resumeQuiz()">જ્યાંથી અટક્યા ત્યાંથી ચાલુ કરો</button>
+        <button class="btn btn-outline" style="padding:10px; font-size:14px; width:auto;" onclick="discardSaved()">રદ કરો</button>
+      </div>
+    </div>
+
+    <label for="stuName">વિદ્યાર્થીનું પૂરું નામ *</label>
+    <input type="text" id="stuName" placeholder="દા.ત. આર્યન પટેલ" />
+
+    <label for="stuRoll">રોલ નંબર (<span id="rollRangeLabel">1 થી 100</span>) *</label>
+    <input type="number" id="stuRoll" placeholder="દા.ત. 15" inputmode="numeric" />
+
+    <button class="btn btn-primary" id="startBtn" onclick="startQuiz()">ટેસ્ટ શરૂ કરો →</button>
+    <div id="startError" class="error-box hidden"></div>
+    <div id="syncMsg" style="font-size:12px; color:var(--muted); text-align:center; margin-top:10px;">લાઈવ સેટિંગ્સ લોડ થઈ રહ્યું છે...</div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quizScreen" class="card hidden">
+    <div class="quiz-top">
+      <span id="qCounter">પ્રશ્ન 1 / 50</span>
+      <span id="timerDisplay" class="timer-badge">⏱ 00:00</span>
+    </div>
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options"></div>
+    <div id="quizError" class="error-box hidden"></div>
+    <div class="nav-row">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevQ()">← પાછળ</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQ()">આગળ →</button>
+      <button class="btn btn-success hidden" id="submitBtn" onclick="submitQuiz()">સબમિટ કરો ✓</button>
+    </div>
+    <div class="palette-toggle" onclick="togglePalette()">📋 પ્રશ્ન નંબર પેનલ જુઓ / છુપાવો (લીલો = જવાબ આપેલ)</div>
+    <div id="paletteGrid" class="palette-grid hidden"></div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="resultScreen" class="card hidden">
+    <span class="pill">ટેસ્ટ પૂર્ણ!</span>
+    <h2 id="resTitle">પરિણામ</h2>
+    <p class="subtitle" id="resSub"></p>
+    <div id="resStatsGrid" class="stats-grid">
+      <div class="stat"><span class="val" id="resScore" style="color:var(--primary)">0</span><span class="lbl">કુલ ગુણ</span></div>
+      <div class="stat"><span class="val" id="resAcc" style="color:var(--success)">0%</span><span class="lbl">ચોકસાઈ</span></div>
+      <div class="stat"><span class="val" id="resTime">00:00</span><span class="lbl">લીધેલો સમય</span></div>
+    </div>
+    <div id="gradeMsgBox" class="grade-box hidden"></div>
+    <div id="hiddenResultMsg" class="info-box hidden">
+      તમારો ટેસ્ટ સફળતાપૂર્વક જમા થઈ ગયો છે. શિક્ષક દ્વારા અત્યારે પરિણામ અને જવાબો છુપાવી રાખવામાં આવ્યા છે.
+    </div>
+    <div id="sheetSaveStatus" class="save-status">Google Sheet માં રિઝલ્ટ સેવ થઈ રહ્યું છે...</div>
+    <button class="btn btn-outline" id="reviewToggleBtn" style="margin-top:12px" onclick="toggleReview()">જવાબો અને સમજૂતી જુઓ</button>
+    <div id="reviewContainer" class="hidden">
+      <div class="filter-row">
+        <button class="f-btn active" id="fltAll" onclick="setReviewFilter('all')">બધા</button>
+        <button class="f-btn" id="fltWrong" onclick="setReviewFilter('wrong')">માત્ર ખોટા ❌</button>
+        <button class="f-btn" id="fltCorrect" onclick="setReviewFilter('correct')">માત્ર સાચા ✅</button>
+      </div>
+      <div id="reviewBox" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Screen -->
+  <div id="adminLoginScreen" class="card hidden">
+    <span class="pill">શિક્ષક લોગ-ઇન</span>
+    <h2>🔒 Admin પેનલ</h2>
+    <p class="subtitle">લાઈવ સેટિંગ્સ બદલવા માટે તમારો Admin પાસવર્ડ (PIN) દાખલ કરો.</p>
+    <label for="adminPinInput">Admin પાસવર્ડ (PIN)</label>
+    <input type="password" id="adminPinInput" placeholder="PIN દાખલ કરો (દા.ત. 1234)" inputmode="numeric" />
+    <div id="adminPinError" class="error-box hidden" style="margin-bottom:12px;"></div>
+    <button class="btn btn-primary" onclick="verifyAdminPin()">લોગ-ઇન કરો →</button>
+    <button class="btn btn-outline" style="margin-top:10px;" onclick="closeAdmin()">પાછા જાઓ</button>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminScreen" class="card hidden">
+    <span class="pill">Live Google Sheet કંટ્રોલ</span>
+    <h2>Admin પેનલ</h2>
+    <p class="subtitle">અહીંથી સેવ કરેલી બધી જ વિગતો સીધી Google Sheet ના Settings ટેબમાં જશે અને બધા વિદ્યાર્થીઓ માટે તરત લાગુ પડશે.</p>
+
+    <div class="row-2">
+      <div>
+        <label for="adminTestActive">ટેસ્ટ સ્થિતિ (ON / OFF)</label>
+        <select id="adminTestActive">
+          <option value="ON">🟢 ચાલુ (ON)</option>
+          <option value="OFF">🔴 બંધ (OFF)</option>
+        </select>
+      </div>
+      <div>
+        <label for="adminShowResult">પરિણામ અને હિન્ટ</label>
+        <select id="adminShowResult">
+          <option value="YES">👁 બતાવો (YES)</option>
+          <option value="NO">🙈 છુપાવો (NO)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="adminTestLimit">પ્રશ્નોની સંખ્યા (1 થી 200)</label>
+        <input type="number" id="adminTestLimit" min="1" max="200" value="50" />
+      </div>
+      <div>
+        <label for="adminTimer">સમય મર્યાદા (મિનિટ, 0=અમર્યાદિત)</label>
+        <input type="number" id="adminTimer" min="0" max="180" value="0" />
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="adminMaxRoll">મહત્તમ રોલ નંબર (1 થી ...)</label>
+        <input type="number" id="adminMaxRoll" min="1" max="500" value="100" />
+      </div>
+      <div>
+        <label for="adminChapter">ચાલુ પ્રકરણ</label>
+        <select id="adminChapter" onchange="populateDynamicSets()">
+          <option value="1">પ્રકરણ 1: કમ્પોઝર (220 MCQs)</option>
+          <option value="2">પ્રકરણ 2: CSS &amp; JavaScript (312 MCQs)</option>
+          <option value="1,2">પ્રકરણ 1 + 2 મિક્સ (532 MCQs)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="adminQuestionMode">પ્રશ્ન સેટ (પ્રકરણ મુજબ આપોઆપ બનેલા સેટ)</label>
+    <select id="adminQuestionMode" onchange="toggleRangeBox()">
+      <option value="random_new">Random (અગાઉ ન પૂછાયેલા નવા પ્રશ્નો)</option>
+    </select>
+
+    <div id="customRangeBox" class="row-2 hidden" style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:16px;">
+      <div>
+        <label for="adminRangeStart">શરૂઆતનો પ્રશ્ન નંબર</label>
+        <input type="number" id="adminRangeStart" min="1" value="1" style="margin-bottom:0;" />
+      </div>
+      <div>
+        <label for="adminRangeEnd">છેલ્લો પ્રશ્ન નંબર</label>
+        <input type="number" id="adminRangeEnd" min="1" value="50" style="margin-bottom:0;" />
+      </div>
+    </div>
+
+    <div id="manualPickerBox" class="picker-box hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong style="font-size:14px;">જાતે વાંચીને પ્રશ્નો ટીક કરો</strong>
+        <span class="m-badge" style="background:#eff6ff; color:#1d4ed8;">પસંદ કરેલ: <strong id="pickedCount">0</strong></span>
+      </div>
+      <input type="text" id="pickerSearch" placeholder="🔍 પ્રશ્ન શોધો (દા.ત. CSS, alert, form...)" oninput="renderManualPickerList()" style="margin-bottom:6px; padding:9px 12px; font-size:14px;" />
+      <div class="picker-actions">
+        <button type="button" class="p-small-btn" onclick="selectAllVisible()">✓ દેખાતા બધા પસંદ કરો</button>
+        <button type="button" class="p-small-btn" onclick="clearAllPicked()">✕ બધા દૂર કરો</button>
+      </div>
+      <div id="pickerList" class="picker-list"></div>
+    </div>
+
+    <button class="btn btn-primary" onclick="saveAdminSettings()">લાઈવ સેવ કરો ✓</button>
+    <button class="btn btn-outline" style="margin-top:10px;" onclick="printCurrentTestPaper()">🖨️ આજનો ટેસ્ટ પ્રિન્ટ કરો (Answer Key સાથે)</button>
+    <div id="adminStatus" class="save-status hidden"></div>
+    <button class="btn btn-outline" style="margin-top:12px" onclick="closeAdmin()">પાછા જાઓ</button>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<footer>GSEB ધોરણ 12 કમ્પ્યુટર અધ્યયન (ગુજરાતી માધ્યમ) • Single Attempt, Auto-Resume &amp; Live Google Sheet</footer>
+
+<script src="ch1.js"></script>
+<script src="ch2.js"></script>
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytyBD1zTcwa3hFYHUTDrnbkO3TS5_PY3Nviocie6ZQypro9Z6f07TUZWWmDS80GB1Evw/exec";
+  const ADMIN_PIN = "1234";
+  const SAVE_KEY = "std12_comp_quiz_progress_final";
+  const USED_KEY = "std12_comp_used_qids_v1";
+
+  const CHAPTER_NAMES = {
+    "1": "પ્રકરણ 1: કમ્પોઝરનો ઉપયોગ કરી HTML ફૉર્મની રચના",
+    "2": "પ્રકરણ 2: કેસ્કેડિંગ સ્ટાઈલશીટ અને જાવાસ્ક્રિપ્ટ",
+    "1,2": "પ્રકરણ 1 અને 2 (મિક્સ ટેસ્ટ)"
+  };
+
+  const MODE_LABELS = {
+    "random_new": "Random (નવા પ્રશ્નો)",
+    "set1": "Set 1 (1-50)",
+    "set2": "Set 2 (51-100)",
+    "set3": "Set 3 (101-150)",
+    "set4": "Set 4 (151-200)"
+  };
+
+  // Load questions dynamically from ch1.js, ch2.js (window.CHAPTER_BANK)
+  function getQuestionsForActiveChapter() {
+    const bank = window.CHAPTER_BANK || {};
+    const chKey = String(cfg.activeChapters || "1");
+    if (chKey === "1,2") {
+      const q1 = (bank["1"] ? bank["1"].questions : []).map((it, i) => ({ ...it, id: "1_" + (i + 1) }));
+      const q2 = (bank["2"] ? bank["2"].questions : []).map((it, i) => ({ ...it, id: "2_" + (i + 1) }));
+      return q1.concat(q2);
+    }
+    const ch = bank[chKey] || bank["1"] || { questions: [] };
+    return (ch.questions || []).map((it, i) => ({ ...it, id: chKey + "_" + (i + 1) }));
+  }
+
+  let cfg = {
+    testActive: "ON",
+    testLimit: 50,
+    activeChapters: "1",
+    timerMinutes: 0,
+    showResult: "YES",
+    questionMode: "random_new",
+    maxRoll: 100
+  };
+
+  let studentName = "", studentRoll = "";
+  let questions = [], answers = [], currentIdx = 0;
+  let timerSec = 0, timerInt = null;
+  let reviewFilter = 'all';
+  let lastScreenBeforeAdmin = "startScreen";
+
+
+
+  let manualSelectedIds = new Set();
+
+  function getPoolForChapterKey(chKey) {
+    const bank = window.CHAPTER_BANK || {};
+    if (chKey === "1,2") {
+      const q1 = (bank["1"] ? bank["1"].questions : []).map((it, i) => ({ ...it, id: "1_" + (i + 1) }));
+      const q2 = (bank["2"] ? bank["2"].questions : []).map((it, i) => ({ ...it, id: "2_" + (i + 1) }));
+      return q1.concat(q2);
+    }
+    const ch = bank[chKey] || bank["1"] || { questions: [] };
+    return (ch.questions || []).map((it, i) => ({ ...it, id: chKey + "_" + (i + 1) }));
+  }
+
+  function renderManualPickerList() {
+    const chKey = document.getElementById("adminChapter").value || "1";
+    const pool = getPoolForChapterKey(chKey);
+    const q = (document.getElementById("pickerSearch").value || "").trim().toLowerCase();
+    const listEl = document.getElementById("pickerList");
+    const filtered = q ? pool.filter(it => it.q.toLowerCase().includes(q) || it.opts.some(o => o.toLowerCase().includes(q))) : pool;
+
+    listEl.innerHTML = filtered.map((it, idx) => {
+      const checked = manualSelectedIds.has(it.id) ? "checked" : "";
+      const ansText = it.opts[it.ans] || "";
+      return `<label class="picker-item">
+        <input type="checkbox" ${checked} onchange="togglePickedId('${it.id}', this.checked)" />
+        <div>
+          <strong>${it.id.replace("_", " #")}:</strong> ${escapeHtml(it.q)}
+          <span class="picker-ans">✓ જવાબ: ${escapeHtml(ansText)}</span>
+        </div>
+      </label>`;
+    }).join("") || `<p style="text-align:center;color:#64748b;padding:12px;">કોઈ પ્રશ્ન મળ્યો નથી.</p>`;
+    document.getElementById("pickedCount").textContent = manualSelectedIds.size;
+  }
+
+  function togglePickedId(id, isChecked) {
+    if (isChecked) manualSelectedIds.add(id);
+    else manualSelectedIds.delete(id);
+    document.getElementById("pickedCount").textContent = manualSelectedIds.size;
+    if (manualSelectedIds.size > 0) {
+      document.getElementById("adminTestLimit").value = manualSelectedIds.size;
+    }
+  }
+
+  function selectAllVisible() {
+    const chKey = document.getElementById("adminChapter").value || "1";
+    const pool = getPoolForChapterKey(chKey);
+    const q = (document.getElementById("pickerSearch").value || "").trim().toLowerCase();
+    const filtered = q ? pool.filter(it => it.q.toLowerCase().includes(q) || it.opts.some(o => o.toLowerCase().includes(q))) : pool;
+    filtered.forEach(it => manualSelectedIds.add(it.id));
+    document.getElementById("adminTestLimit").value = manualSelectedIds.size;
+    renderManualPickerList();
+  }
+
+  function clearAllPicked() {
+    manualSelectedIds.clear();
+    renderManualPickerList();
+  }
+
+  function printCurrentTestPaper() {
+    const chKey = document.getElementById("adminChapter").value || "1";
+    const pool = getPoolForChapterKey(chKey);
+    const mode = document.getElementById("adminQuestionMode").value;
+    let selected = [];
+    if (mode === "manual") {
+      selected = pool.filter(it => manualSelectedIds.has(it.id));
+    } else if (mode === "range") {
+      const s = Math.max(1, parseInt(document.getElementById("adminRangeStart").value, 10) || 1) - 1;
+      const e = Math.min(pool.length, parseInt(document.getElementById("adminRangeEnd").value, 10) || pool.length);
+      selected = pool.slice(s, e);
+    } else if (mode.startsWith("set")) {
+      const sNum = parseInt(mode.replace("set", ""), 10) || 1;
+      selected = pool.slice((sNum - 1) * 50, sNum * 50);
+    } else {
+      const lim = Math.min(Number(document.getElementById("adminTestLimit").value) || 50, pool.length);
+      selected = pool.slice(0, lim);
+    }
+    if (selected.length === 0) {
+      alert("પ્રિન્ટ કરવા માટે ઓછામાં ઓછો 1 પ્રશ્ન પસંદ કરો.");
+      return;
+    }
+    const labels = ["A", "B", "C", "D"];
+    const chName = CHAPTER_NAMES[chKey] || "કમ્પ્યુટર અધ્યયન";
+    let pHtml = `<div class="print-header">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+        <img src="logo.jpg" style="width:52px;height:52px;object-fit:contain;" onerror="this.style.display='none';" />
+        <div>
+          <h2 style="margin:0;font-size:20px;">ધી બિરલા એન્ડ હરજીવનદાસ હાઈસ્કૂલ - ધંધુકા</h2>
+          <p style="margin:2px 0 0;font-size:13px;">ધોરણ 12 કમ્પ્યુટર અધ્યયન • ${escapeHtml(chName)}</p>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px;">
+        <span>નામ: ___________________________</span>
+        <span>રોલ નં: _______</span>
+        <span>કુલ ગુણ: ${selected.length}</span>
+      </div>
+    </div>`;
+
+    selected.forEach((it, i) => {
+      pHtml += `<div class="print-q">
+        <strong>${i + 1}. ${escapeHtml(it.q)}</strong>
+        <div class="print-opts">
+          ${it.opts.map((o, oi) => `<div>(${labels[oi]}) ${escapeHtml(o)}</div>`).join("")}
+        </div>
+      </div>`;
+    });
+
+    pHtml += `<div style="page-break-before:always; border-top:2px solid #000; padding-top:12px; margin-top:20px;">
+      <h3 style="text-align:center;margin:0 0 10px;">શિક્ષક માટે આન્સર કી (Answer Key)</h3>
+      <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:6px;font-size:13px;">
+        ${selected.map((it, i) => `<div><strong>${i + 1}.</strong> ${labels[it.ans]}</div>`).join("")}
+      </div>
+    </div>`;
+
+    document.getElementById("printArea").innerHTML = pHtml;
+    window.print();
+  }
+
+  function populateDynamicSets(selectedMode) {
+    const chKey = document.getElementById("adminChapter").value || "1";
+    const bank = window.CHAPTER_BANK || {};
+    let totalQ = 0;
+    if (chKey === "1,2") {
+      totalQ = ((bank["1"] ? bank["1"].questions.length : 0) + (bank["2"] ? bank["2"].questions.length : 0));
+    } else {
+      totalQ = bank[chKey] ? bank[chKey].questions.length : 0;
+    }
+    const sel = document.getElementById("adminQuestionMode");
+    sel.innerHTML = `<option value="random_new">Random (અગાઉ ન પૂછાયેલા નવા પ્રશ્નો)</option>`;
+    const setCount = Math.ceil(totalQ / 50);
+    for (let s = 1; s <= setCount; s++) {
+      const start = (s - 1) * 50 + 1;
+      const end = Math.min(s * 50, totalQ);
+      sel.innerHTML += `<option value="set${s}">Set ${s} (પ્રશ્ન ${start} થી ${end})</option>`;
+    }
+    sel.innerHTML += `<option value="range">Custom Range (જાતે નંબર પસંદ કરો)</option>`;
+    sel.innerHTML += `<option value="manual">Manual Select (જાતે વાંચીને પ્રશ્નો પસંદ કરો)</option>`;
+    if (selectedMode) sel.value = selectedMode;
+    toggleRangeBox();
+  }
+
+  function toggleRangeBox() {
+    const val = document.getElementById("adminQuestionMode").value;
+    document.getElementById("customRangeBox").classList.toggle("hidden", val !== "range");
+    const isManual = val === "manual";
+    document.getElementById("manualPickerBox").classList.toggle("hidden", !isManual);
+    if (isManual) renderManualPickerList();
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getActiveChapterLabel() {
+    const base = CHAPTER_NAMES[String(cfg.activeChapters)] || `પ્રકરણ ${cfg.activeChapters}`;
+    const modeTag = cfg.questionMode && cfg.questionMode.startsWith("set") ? ` (${MODE_LABELS[cfg.questionMode]})` : "";
+    return base + modeTag;
+  }
+
+  function applyConfigToUI() {
+    const isOff = String(cfg.testActive).toUpperCase() === "OFF";
+    document.getElementById("testLimitLabel").textContent = cfg.testLimit;
+    const wrap = document.getElementById("setBadgeWrap");
+    if (cfg.questionMode && cfg.questionMode.startsWith("set")) {
+      wrap.style.display = "inline-block";
+      document.getElementById("setModeLabel").textContent = cfg.questionMode.toUpperCase().replace("SET", "Set ");
+    } else if (cfg.questionMode && cfg.questionMode.startsWith("manual:")) {
+      wrap.style.display = "inline-block";
+      document.getElementById("setModeLabel").textContent = "પસંદ કરેલા પ્રશ્નો";
+    } else if (cfg.questionMode && cfg.questionMode.startsWith("range:")) {
+      wrap.style.display = "inline-block";
+      document.getElementById("setModeLabel").textContent = "પ્રશ્ન " + cfg.questionMode.replace("range:", "").replace("-", " થી ");
+    } else {
+      wrap.style.display = "none";
+    }
+    document.getElementById("rollRangeLabel").textContent = `1 થી ${cfg.maxRoll}`;
+    document.getElementById("timerBadgeInfo").textContent =
+      Number(cfg.timerMinutes) > 0 ? `સમય: ${cfg.timerMinutes} મિનિટ` : "સમય: અમર્યાદિત";
+    document.getElementById("chapTitle").textContent = CHAPTER_NAMES[String(cfg.activeChapters)] || CHAPTER_NAMES["1"];
+
+    const pill = document.getElementById("statusPill");
+    const closed = document.getElementById("closedBanner");
+    const startBtn = document.getElementById("startBtn");
+    if (isOff) {
+      pill.textContent = "ટેસ્ટ હાલમાં બંધ છે";
+      pill.classList.add("off");
+      closed.classList.remove("hidden");
+      startBtn.disabled = true;
+    } else {
+      pill.textContent = "ગુજરાત રાજ્ય પાઠ્યપુસ્તક આધારિત";
+      pill.classList.remove("off");
+      closed.classList.add("hidden");
+      startBtn.disabled = false;
+    }
+  }
+
+  async function loadLiveSettings() {
+    const syncMsg = document.getElementById("syncMsg");
+    try {
+      const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+      const data = await res.json();
+      if (data.testActive !== undefined) cfg.testActive = String(data.testActive);
+      if (data.testLimit && Number(data.testLimit) > 0) cfg.testLimit = Math.min(Number(data.testLimit), getQuestionsForActiveChapter().length);
+      if (data.activeChapters !== undefined) cfg.activeChapters = String(data.activeChapters);
+      else if (data.activeChapter !== undefined) cfg.activeChapters = String(data.activeChapter);
+      if (data.timerMinutes !== undefined) cfg.timerMinutes = Math.max(0, Number(data.timerMinutes) || 0);
+      if (data.showResult !== undefined) cfg.showResult = String(data.showResult);
+      if (data.questionMode !== undefined) cfg.questionMode = String(data.questionMode);
+      if (data.maxRoll && Number(data.maxRoll) > 0) cfg.maxRoll = Number(data.maxRoll);
+      applyConfigToUI();
+      syncMsg.textContent = "લાઈવ સેટિંગ્સ જોડાયેલ છે ✓";
+    } catch (e) {
+      applyConfigToUI();
+      syncMsg.textContent = "ડિફોલ્ટ સેટિંગ્સ ચાલુ છે.";
+    }
+  }
+
+  function checkSavedProgress() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || !saved.questions || !saved.studentName) return;
+      const answeredCount = saved.answers.filter(a => a !== null).length;
+      document.getElementById("resumeInfo").textContent =
+        `નામ: ${saved.studentName} (રોલ નં: ${saved.studentRoll}) • ${answeredCount} / ${saved.questions.length} પ્રશ્નોના જવાબ આપેલ છે.`;
+      document.getElementById("resumeBox").classList.remove("hidden");
+    } catch (e) {
+      localStorage.removeItem(SAVE_KEY);
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        studentName, studentRoll, questions, answers, currentIdx, timerSec
+      }));
+    } catch (e) {}
+  }
+
+  function discardSaved() {
+    localStorage.removeItem(SAVE_KEY);
+    document.getElementById("resumeBox").classList.add("hidden");
+  }
+
+  function resumeQuiz() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (!saved) return;
+      studentName = saved.studentName;
+      studentRoll = saved.studentRoll;
+      questions = saved.questions;
+      answers = saved.answers;
+      currentIdx = saved.currentIdx || 0;
+      timerSec = saved.timerSec || 0;
+      launchQuizUI();
+    } catch (e) {
+      discardSaved();
+    }
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getUsedIds() {
+    try {
+      return JSON.parse(localStorage.getItem(USED_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function markUsedIds(ids) {
+    try {
+      const cur = new Set(getUsedIds());
+      ids.forEach(id => cur.add(id));
+      localStorage.setItem(USED_KEY, JSON.stringify(Array.from(cur)));
+    } catch (e) {}
+  }
+
+  function selectQuestionsForTest() {
+    const pool = getQuestionsForActiveChapter();
+    const limit = Math.min(Number(cfg.testLimit) || 50, pool.length || 1);
+    const mode = String(cfg.questionMode || "random_new");
+    if (mode.startsWith("set")) {
+      const sNum = parseInt(mode.replace("set", ""), 10) || 1;
+      const startIdx = (sNum - 1) * 50;
+      const slicePool = pool.slice(startIdx, startIdx + 50);
+      return shuffle(slicePool).slice(0, Math.min(limit, slicePool.length));
+    }
+    if (mode.startsWith("manual:")) {
+      const idSet = new Set(mode.replace("manual:", "").split(",").map(s => s.trim()).filter(Boolean));
+      const slicePool = pool.filter(q => idSet.has(q.id));
+      if (slicePool.length > 0) return shuffle(slicePool);
+    }
+    if (mode.startsWith("range:")) {
+      const parts = mode.replace("range:", "").split("-");
+      const rStart = Math.max(1, parseInt(parts[0], 10) || 1) - 1;
+      const rEnd = Math.min(pool.length, parseInt(parts[1], 10) || pool.length);
+      const slicePool = pool.slice(rStart, rEnd);
+      return shuffle(slicePool).slice(0, Math.min(limit, slicePool.length));
+    }
+
+    // random_new: prioritize questions not yet seen on this device
+    const used = new Set(getUsedIds());
+    const fresh = pool.filter(q => !used.has(q.id));
+    if (fresh.length >= limit) {
+      return shuffle(fresh).slice(0, limit);
+    }
+    localStorage.removeItem(USED_KEY);
+    return shuffle(pool).slice(0, limit);
+  }
+
+  async function startQuiz() {
+    if (String(cfg.testActive).toUpperCase() === "OFF") return;
+    const name = document.getElementById("stuName").value.trim();
+    const rollStr = document.getElementById("stuRoll").value.trim();
+    const rollNum = Number(rollStr);
+    const err = document.getElementById("startError");
+    const btn = document.getElementById("startBtn");
+
+    if (!name || !rollStr) {
+      err.textContent = "કૃપા કરીને તમારું પૂરું નામ અને રોલ નંબર બંને લખો.";
+      err.classList.remove("hidden");
+      return;
+    }
+    if (!Number.isInteger(rollNum) || rollNum < 1 || rollNum > cfg.maxRoll) {
+      err.textContent = `કૃપા કરીને 1 થી ${cfg.maxRoll} ની વચ્ચેનો સાચો રોલ નંબર દાખલ કરો.`;
+      err.classList.remove("hidden");
+      return;
+    }
+
+    err.classList.add("hidden");
+    btn.disabled = true;
+    btn.textContent = "ચકાસી રહ્યું છે...";
+
+    // Server-side Single Attempt Check via Google Sheet
+    const chapLabel = getActiveChapterLabel();
+    try {
+      const checkUrl = `${SCRIPT_URL}?action=check&rollNo=${encodeURIComponent(rollNum)}&chapter=${encodeURIComponent(chapLabel)}&t=${Date.now()}`;
+      const res = await fetch(checkUrl);
+      const data = await res.json();
+      if (data && data.alreadyTaken) {
+        err.innerHTML = `તમે (<strong>રોલ નં: ${rollNum}</strong> - ${escapeHtml(data.name || name)}) આ ટેસ્ટ પહેલેથી જ આપી દીધો છે!<br/>અગાઉનો સ્કોર: <strong>${escapeHtml(String(data.score || ''))} (${escapeHtml(String(data.accuracy || ''))})</strong><br/>એક વિદ્યાર્થી માત્ર એક જ વખત ટેસ્ટ આપી શકે છે.`;
+        err.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "ટેસ્ટ શરૂ કરો →";
+        return;
+      }
+    } catch (e) {
+      // If check endpoint isn't updated yet, allow test to continue smoothly
+    }
+
+    btn.disabled = false;
+    btn.textContent = "ટેસ્ટ શરૂ કરો →";
+
+    studentName = name;
+    studentRoll = String(rollNum);
+
+    const selectedRaw = selectQuestionsForTest();
+    questions = selectedRaw.map(item => {
+      const indexedOpts = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
+      const shuffledOpts = shuffle(indexedOpts);
+      return {
+        id: item.id,
+        q: item.q,
+        opts: shuffledOpts.map(o => o.text),
+        ans: shuffledOpts.findIndex(o => o.isCorrect),
+        h: item.h
+      };
+    });
+    answers = new Array(questions.length).fill(null);
+    currentIdx = 0;
+    timerSec = 0;
+
+    saveProgress();
+    launchQuizUI();
+  }
+
+  function launchQuizUI() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("quizScreen").classList.remove("hidden");
+    clearInterval(timerInt);
+    const limitSec = (Number(cfg.timerMinutes) || 0) * 60;
+
+    timerInt = setInterval(() => {
+      timerSec++;
+      const tEl = document.getElementById("timerDisplay");
+      if (limitSec > 0) {
+        const rem = Math.max(0, limitSec - timerSec);
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        tEl.textContent = `⏱ બાકી: ${m}:${s}`;
+        tEl.classList.toggle("urgent", rem <= 60);
+        if (rem === 0) {
+          clearInterval(timerInt);
+          submitQuiz(true);
+        }
+      } else {
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        tEl.textContent = `⏱ ${m}:${s}`;
+        tEl.classList.remove("urgent");
+      }
+      if (timerSec % 5 === 0) saveProgress();
+    }, 1000);
+    renderQ();
+  }
+
+  function renderPalette() {
+    const grid = document.getElementById("paletteGrid");
+    grid.innerHTML = questions.map((_, i) => {
+      const cls = ["p-btn"];
+      if (answers[i] !== null) cls.push("done");
+      if (i === currentIdx) cls.push("current");
+      return `<button class="${cls.join(' ')}" onclick="jumpToQ(${i})">${i + 1}</button>`;
+    }).join("");
+  }
+
+  function togglePalette() {
+    const grid = document.getElementById("paletteGrid");
+    grid.classList.toggle("hidden");
+    renderPalette();
+  }
+
+  function jumpToQ(idx) {
+    currentIdx = idx;
+    saveProgress();
+    renderQ();
+  }
+
+  function renderQ() {
+    const item = questions[currentIdx];
+    const doneCount = answers.filter(a => a !== null).length;
+    document.getElementById("qCounter").textContent = `પ્રશ્ન ${currentIdx + 1} / ${questions.length} (જવાબ: ${doneCount})`;
+    document.getElementById("progressFill").style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+    document.getElementById("questionText").textContent = `${currentIdx + 1}. ${item.q}`;
+    document.getElementById("quizError").classList.add("hidden");
+
+    const box = document.getElementById("optionsBox");
+    box.innerHTML = "";
+    const labels = ["A", "B", "C", "D"];
+    item.opts.forEach((optText, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opt" + (answers[currentIdx] === i ? " selected" : "");
+      const strong = document.createElement("strong");
+      strong.textContent = `(${labels[i]})`;
+      const span = document.createElement("span");
+      span.textContent = optText;
+      btn.appendChild(strong);
+      btn.appendChild(span);
+      btn.onclick = () => {
+        answers[currentIdx] = i;
+        saveProgress();
+        renderQ();
+      };
+      box.appendChild(btn);
+    });
+
+    document.getElementById("prevBtn").disabled = currentIdx === 0;
+    const isLast = currentIdx === questions.length - 1;
+    document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+    document.getElementById("submitBtn").classList.toggle("hidden", !isLast);
+    if (!document.getElementById("paletteGrid").classList.contains("hidden")) {
+      renderPalette();
+    }
+  }
+
+  function prevQ() { if (currentIdx > 0) { currentIdx--; saveProgress(); renderQ(); } }
+  function nextQ() { if (currentIdx < questions.length - 1) { currentIdx++; saveProgress(); renderQ(); } }
+
+  async function submitQuiz(autoSubmitted = false) {
+    if (!autoSubmitted) {
+      const missing = [];
+      answers.forEach((a, i) => { if (a === null) missing.push(i); });
+      const err = document.getElementById("quizError");
+      if (missing.length > 0) {
+        const chips = missing.slice(0, 15).map(i => `<span class="jump-chip" onclick="jumpToQ(${i})">#${i + 1}</span>`).join("");
+        const extra = missing.length > 15 ? ` ... (+${missing.length - 15} વધુ)` : "";
+        err.innerHTML = `બધા પ્રશ્નો ફરજિયાત છે! હજુ <strong>${missing.length}</strong> પ્રશ્નો બાકી છે. સીધા જવા નંબર પર ક્લિક કરો:<br/>${chips}${extra}`;
+        err.classList.remove("hidden");
+        return;
+      }
+    }
+
+    clearInterval(timerInt);
+    localStorage.removeItem(SAVE_KEY);
+    markUsedIds(questions.map(q => q.id));
+
+    let correct = 0;
+    questions.forEach((q, i) => { if (answers[i] === q.ans) correct++; });
+    const wrong = questions.length - correct;
+    const acc = Math.round((correct / questions.length) * 100);
+    const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const s = String(timerSec % 60).padStart(2, '0');
+    const timeTaken = `${m}:${s}`;
+    const chapLabel = getActiveChapterLabel();
+
+    document.getElementById("quizScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    document.getElementById("resTitle").textContent = `${studentName} (રોલ નં: ${studentRoll})`;
+    document.getElementById("resSub").textContent = `${chapLabel} • કુલ ${questions.length} પ્રશ્નો${autoSubmitted ? ' (સમય પૂર્ણ)' : ''}`;
+
+    const showRes = String(cfg.showResult).toUpperCase() !== "NO";
+    document.getElementById("resStatsGrid").classList.toggle("hidden", !showRes);
+    document.getElementById("reviewToggleBtn").classList.toggle("hidden", !showRes);
+    document.getElementById("hiddenResultMsg").classList.toggle("hidden", showRes);
+
+    if (showRes) {
+      document.getElementById("resScore").textContent = `${correct}/${questions.length}`;
+      document.getElementById("resAcc").textContent = `${acc}%`;
+      document.getElementById("resTime").textContent = timeTaken;
+      const gBox = document.getElementById("gradeMsgBox");
+      gBox.classList.remove("hidden", "grade-high", "grade-mid", "grade-low");
+      if (acc >= 80) {
+        gBox.classList.add("grade-high");
+        gBox.textContent = "ખૂબ સરસ! ઉત્તમ પ્રદર્શન 🌟";
+      } else if (acc >= 40) {
+        gBox.classList.add("grade-mid");
+        gBox.textContent = "સારું! હજુ થોડી વધુ મહેનત કરો 👍";
+      } else {
+        gBox.classList.add("grade-low");
+        gBox.textContent = "ફરીથી પ્રકરણ વાંચીને પ્રયત્ન કરો 📚";
+      }
+      renderReview();
+    }
+
+    const statusEl = document.getElementById("sheetSaveStatus");
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          type: "result",
+          name: studentName,
+          rollNo: studentRoll,
+          chapter: chapLabel,
+          total: questions.length,
+          correct: correct,
+          wrong: wrong,
+          accuracy: acc,
+          timeTaken: timeTaken
+        })
+      });
+      statusEl.textContent = "તમારું રિઝલ્ટ શિક્ષકની Google Sheet માં સેવ થઈ ગયું છે ✓";
+    } catch (e) {
+      statusEl.style.background = "#fef2f2";
+      statusEl.style.color = "#991b1b";
+      statusEl.textContent = "ઇન્ટરનેટ સમસ્યાના કારણે શીટમાં સેવ થઈ શક્યું નથી.";
+    }
+  }
+
+  function setReviewFilter(flt) {
+    reviewFilter = flt;
+    document.getElementById("fltAll").classList.toggle("active", flt === 'all');
+    document.getElementById("fltWrong").classList.toggle("active", flt === 'wrong');
+    document.getElementById("fltCorrect").classList.toggle("active", flt === 'correct');
+    renderReview();
+  }
+
+  function renderReview() {
+    const rBox = document.getElementById("reviewBox");
+    const items = questions.map((q, i) => {
+      const ok = answers[i] === q.ans;
+      if (reviewFilter === 'wrong' && ok) return "";
+      if (reviewFilter === 'correct' && !ok) return "";
+      const userAns = answers[i] !== null ? escapeHtml(q.opts[answers[i]]) : "જવાબ આપેલ નથી";
+      return `<div class="review-item ${ok ? 'ok' : 'bad'}">
+        <strong>${i + 1}. ${escapeHtml(q.q)}</strong><br/>
+        <span style="font-size:14px;">તમારો જવાબ: ${userAns} ${ok ? '✅' : '❌'}</span><br/>
+        ${!ok ? `<span style="font-size:14px;color:var(--success);font-weight:600;">સાચો જવાબ: ${escapeHtml(q.opts[q.ans])}</span>` : ''}
+        <div class="hint"><strong>હિન્ટ:</strong> ${escapeHtml(q.h)}</div>
+      </div>`;
+    }).join("");
+    rBox.innerHTML = items || `<p style="text-align:center;color:var(--muted);">આ ફિલ્ટરમાં કોઈ પ્રશ્ન નથી.</p>`;
+  }
+
+  function toggleReview() {
+    document.getElementById("reviewContainer").classList.toggle("hidden");
+  }
+
+  function openAdmin() {
+    ["startScreen", "quizScreen", "resultScreen", "adminScreen"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains("hidden")) {
+        lastScreenBeforeAdmin = id;
+        el.classList.add("hidden");
+      }
+    });
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminPinError").classList.add("hidden");
+    document.getElementById("adminLoginScreen").classList.remove("hidden");
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+  }
+
+  function verifyAdminPin() {
+    const pin = document.getElementById("adminPinInput").value.trim();
+    const err = document.getElementById("adminPinError");
+    if (pin !== ADMIN_PIN) {
+      err.textContent = "ખોટો પાસવર્ડ! કૃપા કરીને સાચો Admin PIN દાખલ કરો.";
+      err.classList.remove("hidden");
+      return;
+    }
+    err.classList.add("hidden");
+    document.getElementById("adminLoginScreen").classList.add("hidden");
+    document.getElementById("adminTestActive").value = cfg.testActive;
+    document.getElementById("adminShowResult").value = cfg.showResult;
+    document.getElementById("adminTestLimit").value = cfg.testLimit;
+    document.getElementById("adminTimer").value = cfg.timerMinutes;
+    document.getElementById("adminMaxRoll").value = cfg.maxRoll;
+    document.getElementById("adminChapter").value = cfg.activeChapters;
+    if (cfg.questionMode.startsWith("manual:")) {
+      manualSelectedIds = new Set(cfg.questionMode.replace("manual:", "").split(",").map(s => s.trim()).filter(Boolean));
+      populateDynamicSets("manual");
+    } else {
+      populateDynamicSets(cfg.questionMode.startsWith("range:") ? "range" : cfg.questionMode);
+    }
+    if (cfg.questionMode.startsWith("range:")) { const p = cfg.questionMode.replace("range:","").split("-"); document.getElementById("adminRangeStart").value = p[0] || 1; document.getElementById("adminRangeEnd").value = p[1] || 50; }
+    document.getElementById("adminStatus").classList.add("hidden");
+    document.getElementById("adminScreen").classList.remove("hidden");
+  }
+
+  async function saveAdminSettings() {
+    const newCfg = {
+      type: "settings",
+      testActive: document.getElementById("adminTestActive").value,
+      showResult: document.getElementById("adminShowResult").value,
+      testLimit: Math.max(1, Math.min(200, Number(document.getElementById("adminTestLimit").value) || 50)),
+      timerMinutes: Math.max(0, Math.min(180, Number(document.getElementById("adminTimer").value) || 0)),
+      maxRoll: Math.max(1, Math.min(500, Number(document.getElementById("adminMaxRoll").value) || 100)),
+      activeChapters: document.getElementById("adminChapter").value || "1",
+      questionMode: (() => {
+        const m = document.getElementById("adminQuestionMode").value;
+        if (m === "manual") return "manual:" + Array.from(manualSelectedIds).join(",");
+        if (m === "range") return `range:${document.getElementById("adminRangeStart").value || 1}-${document.getElementById("adminRangeEnd").value || 50}`;
+        return m || "random_new";
+      })()
+    };
+    const status = document.getElementById("adminStatus");
+    status.textContent = "Google Sheet માં લાઈવ સેવ થઈ રહ્યું છે...";
+    status.classList.remove("hidden");
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(newCfg)
+      });
+      cfg = { ...cfg, ...newCfg };
+      applyConfigToUI();
+      status.textContent = `સેવ થઈ ગયું! (${cfg.testActive} • ${cfg.testLimit} પ્રશ્નો • ${MODE_LABELS[cfg.questionMode]}) ✓`;
+    } catch (e) {
+      status.textContent = "સેવ કરવામાં ભૂલ આવી. ફરી પ્રયાસ કરો.";
+    }
+  }
+
+  function closeAdmin() {
+    document.getElementById("adminLoginScreen").classList.add("hidden");
+    document.getElementById("adminScreen").classList.add("hidden");
+    const target = document.getElementById(lastScreenBeforeAdmin) || document.getElementById("startScreen");
+    target.classList.remove("hidden");
+  }
+
+  document.getElementById("adminPinInput").addEventListener("keydown", e => { if (e.key === "Enter") verifyAdminPin(); });
+  loadLiveSettings();
+  checkSavedProgress();
+</script>
+</body>
+</html>
