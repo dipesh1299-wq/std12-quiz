@@ -440,25 +440,25 @@
       <div>
         <label for="adminChapter">ચાલુ પ્રકરણ</label>
         <select id="adminChapter" onchange="populateDynamicSets()">
-          <option value="1">પ્રકરણ 1: કમ્પોઝર (220 MCQs)</option>
-          <option value="2">પ્રકરણ 2: CSS &amp; JavaScript (312 MCQs)</option>
-          <option value="3">પ્રકરણ 3: સરળ વેબસાઈટની રચના (312 MCQs)</option>
-          <option value="4">પ્રકરણ 4: ઈ-કૉમર્સનો પરિચય (456 MCQs)</option>
-          <option value="5">પ્રકરણ 5: એમ-કૉમર્સનો પરિચય (508 MCQs)</option>
-          <option value="6">પ્રકરણ 6: ઑબ્જેક્ટ આધારિત ખ્યાલો (504 MCQs)</option>
-          <option value="7">પ્રકરણ 7: જાવાના મૂળભૂત ખ્યાલો (510 MCQs)</option>
-          <option value="8">પ્રકરણ 8: જાવામાં ક્લાસ અને ઑબ્જેક્ટ (510 MCQs)</option>
-          <option value="9">પ્રકરણ 9: એરે અને સ્ટ્રિંગ (510 MCQs)</option>
-          <option value="10">પ્રકરણ 10: જાવામાં અપવાદ નિવારણ (510 MCQs)</option>
-          <option value="11">પ્રકરણ 11: ફાઈલ સંચાલન (510 MCQs)</option>
-          <option value="12">પ્રકરણ 12: LaTeX સાથે દસ્તાવેજ પ્રકાશન (510 MCQs)</option>
-          <option value="13">પ્રકરણ 13: અન્ય ઉપયોગી નિઃશુલ્ક ટૂલ્સ અને સેવાઓ (510 MCQs)</option>
-          <option value="1,2,3,4,5,6,7,8,9,10,11,12,13">સંપૂર્ણ અભ્યાસક્રમ: પ્રકરણ 1 થી 13 (5882 MCQs)</option>
-          <option value="1,2">પ્રકરણ 1 + 2 મિક્સ (532 MCQs)</option>
-          <option value="1,2,3">પ્રકરણ 1 + 2 + 3 મિક્સ (844 MCQs)</option>
-          <option value="1,2,3,4">પ્રકરણ 1 થી 4 મિક્સ (1300 MCQs)</option>
-          <option value="1,2,3,4,5">પ્રકરણ 1 થી 5 મિક્સ (1808 MCQs)</option>
-          <option value="1,2,3,4,5,6">પ્રકરણ 1 થી 6 મિક્સ (2312 MCQs)</option>
+          <option value="1">પ્રકરણ 1: કમ્પોઝર</option>
+          <option value="2">પ્રકરણ 2: CSS &amp; JavaScript</option>
+          <option value="3">પ્રકરણ 3: સરળ વેબસાઈટની રચના</option>
+          <option value="4">પ્રકરણ 4: ઈ-કૉમર્સનો પરિચય</option>
+          <option value="5">પ્રકરણ 5: એમ-કૉમર્સનો પરિચય</option>
+          <option value="6">પ્રકરણ 6: ઑબ્જેક્ટ આધારિત ખ્યાલો</option>
+          <option value="7">પ્રકરણ 7: જાવાના મૂળભૂત ખ્યાલો</option>
+          <option value="8">પ્રકરણ 8: જાવામાં ક્લાસ અને ઑબ્જેક્ટ</option>
+          <option value="9">પ્રકરણ 9: એરે અને સ્ટ્રિંગ</option>
+          <option value="10">પ્રકરણ 10: જાવામાં અપવાદ નિવારણ</option>
+          <option value="11">પ્રકરણ 11: ફાઈલ સંચાલન</option>
+          <option value="12">પ્રકરણ 12: LaTeX સાથે દસ્તાવેજ પ્રકાશન</option>
+          <option value="13">પ્રકરણ 13: અન્ય ઉપયોગી નિઃશુલ્ક ટૂલ્સ અને સેવાઓ</option>
+          <option value="1,2,3,4,5,6,7,8,9,10,11,12,13">સંપૂર્ણ અભ્યાસક્રમ: પ્રકરણ 1 થી 13</option>
+          <option value="1,2">પ્રકરણ 1 + 2 મિક્સ</option>
+          <option value="1,2,3">પ્રકરણ 1 + 2 + 3 મિક્સ</option>
+          <option value="1,2,3,4">પ્રકરણ 1 થી 4 મિક્સ</option>
+          <option value="1,2,3,4,5">પ્રકરણ 1 થી 5 મિક્સ</option>
+          <option value="1,2,3,4,5,6">પ્રકરણ 1 થી 6 મિક્સ</option>
         </select>
       </div>
     </div>
@@ -649,6 +649,15 @@
       }
     });
     return combined;
+  }
+
+  // Display actual loaded question counts for every chapter and mixed set.
+  function refreshChapterCounts() {
+    const select = document.getElementById("adminChapter");
+    for (const option of select.options) {
+      const label = option.textContent.replace(/\s*\(\d+ MCQs\)$/, "");
+      option.textContent = `${label} (${getPoolForChapterKey(option.value).length} MCQs)`;
+    }
   }
 
   function renderManualPickerList() {
@@ -1371,6 +1380,7 @@
   }
 
   document.getElementById("adminPinInput").addEventListener("keydown", e => { if (e.key === "Enter") verifyAdminPin(); });
+  refreshChapterCounts();
   loadLiveSettings();
   checkSavedProgress();
 </script>
