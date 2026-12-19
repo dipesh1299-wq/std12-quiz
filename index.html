@@ -567,6 +567,12 @@
       </div>
       <button type="button" class="btn btn-outline" style="margin-top:6px; border-color:var(--primary); color:var(--primary);" onclick="printCurrentTestPaper()">🖨️ આજનો ટેસ્ટ પ્રિન્ટ / PDF બનાવો</button>
     </div>
+    <section style="margin-top:16px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+      <h3>Question Bank Quality Check · V1.1</h3>
+      <p>તમામ પ્રકરણોની ટેક્નિકલ તપાસ (પ્રશ્નો કે સેટિંગ્સમાં ફેરફાર નહીં).</p>
+      <button type="button" class="btn btn-outline" id="qualityRun" onclick="runQualityCheck()">પ્રશ્નબેંક તપાસો</button>
+      <pre id="qualityReport" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font:inherit;"></pre>
+    </section>
     <div id="adminStatus" class="save-status hidden"></div>
     <button class="btn btn-outline" style="margin-top:12px" onclick="closeAdmin()">પાછા જાઓ</button>
   </div>
@@ -688,6 +694,55 @@
         m.rows.every(row => Array.isArray(row) && row.length === m.headers.length && row.every(hasText));
     }
     return false;
+  }
+
+  // Read-only diagnostic; does not alter question IDs, settings or results.
+  async function auditQuestionBank(bank, checkImage) {
+    const normalize = v => v.normalize("NFC").trim().replace(/\s+/gu, " ");
+    const reports = [], images = new Map();
+    for (let ch = 1; ch <= 13; ch++) {
+      const questions = bank?.[ch]?.questions;
+      const issues = [], seen = new Map();
+      if (!Array.isArray(questions) || !questions.length) {
+        reports.push({ch, count:0, issues:["પ્રકરણ ખાલી છે અથવા લોડ થયું નથી"]}); continue;
+      }
+      for (const [i, q] of questions.entries()) {
+        const id = `${ch} #${i+1}`;
+        const add = msg => issues.push(`${id}: ${msg}`);
+        if (!q || typeof q !== "object") { add("અમાન્ય પ્રશ્ન"); continue; }
+        if (typeof q.q !== "string" || !q.q.trim()) add("પ્રશ્નનું લખાણ ખાલી છે");
+        else {
+          const key = normalize(q.q);
+          if (seen.has(key)) add(`સમાન પ્રશ્ન #${seen.get(key)}`); else seen.set(key,i+1);
+        }
+        if (!Array.isArray(q.opts) || q.opts.length !== 4 || q.opts.some(v => typeof v !== "string" || !v.trim())) add("ચાર માન્ય વિકલ્પો નથી");
+        else if (new Set(q.opts.map(normalize)).size !== 4) add("સમાન વિકલ્પો");
+        if (!Number.isInteger(q.ans) || q.ans < 0 || q.ans > 3) add("અમાન્ય જવાબ ઇન્ડેક્સ");
+        if (!hasValidQuestionMaterial({...q,q:typeof q.q === "string" ? q.q : ""})) add("જરૂરી સામગ્રી અધૂરી અથવા અમાન્ય છે");
+        else if (q.material?.type === "image") {
+          const path = q.material.src;
+          if (!images.has(path)) images.set(path, Promise.resolve().then(() => checkImage(path)).catch(() => false));
+          if (!(await images.get(path))) add("આકૃતિ લોડ થઈ નથી: " + path);
+        }
+      }
+      reports.push({ch,count:questions.length,issues});
+    }
+    return reports;
+  }
+  async function runQualityCheck() {
+    const button = document.getElementById("qualityRun"), report = document.getElementById("qualityReport");
+    button.disabled = true; report.textContent = "તપાસ ચાલુ છે…";
+    try {
+      const rows = await auditQuestionBank(window.CHAPTER_BANK, path => new Promise(resolve => {
+        const image = new Image();
+        const timeout = setTimeout(() => resolve(false), 10000);
+        image.onload = () => { clearTimeout(timeout); resolve(image.naturalWidth > 0); };
+        image.onerror = () => { clearTimeout(timeout); resolve(false); };
+        image.src = path;
+      }));
+      report.textContent = rows.map(r => `પ્રકરણ ${r.ch}: ${r.count} MCQ | ${r.issues.length ? r.issues.length + " ખામી" : "PASS"}\n${r.issues.join("\n")}`).join("\n") + `\nકુલ: ${rows.reduce((n,r)=>n+r.count,0)} MCQ | ખામી: ${rows.reduce((n,r)=>n+r.issues.length,0)}\nનોંધ: સાચા જવાબની વિષયવસ્તુ, જોડણી અને અર્થ આધારિત પુનરાવર્તન માટે માનવીય સમીક્ષા જરૂરી છે.`;
+    } catch (e) { report.textContent = "તપાસ પૂર્ણ થઈ નથી: " + String(e.message || e); }
+    finally { button.disabled = false; }
   }
 
   function renderQuestionMaterial(item) {
