@@ -640,7 +640,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "એગ્રિગેશન અને કમ્પોઝિશન",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0041",
@@ -656,7 +662,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "એગ્રિગેશન અને કમ્પોઝિશન",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0042",
@@ -672,7 +684,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "એગ્રિગેશન અને કમ્પોઝિશન",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0043",
@@ -752,7 +770,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "ઇન્હેરિટન્સ",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-08.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.8"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0048",
@@ -768,7 +792,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "ઇન્હેરિટન્સ",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-08.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.8"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0049",
@@ -784,7 +814,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "ઇન્હેરિટન્સ",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0050",
@@ -880,7 +916,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0056",
@@ -896,7 +938,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0057",
@@ -912,7 +960,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0058",
@@ -928,7 +982,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0059",
@@ -944,7 +1004,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0060",
@@ -960,7 +1026,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0061",
@@ -976,7 +1048,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0062",
@@ -992,7 +1070,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0063",
@@ -1008,7 +1092,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "id": "CH06-MCQ-0064",
@@ -1024,7 +1114,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "આકૃતિ આધારિત",
       "type": "mcq",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "UML મેથડ setBirthdate(d:int,m:int,y:int) : date માં કેટલા પેરામીટર દર્શાવ્યા છે?",
@@ -1088,7 +1184,13 @@ window.CHAPTER_BANK["6"] = {
       "topic": "ખ્યાલ આધારિત",
       "type": "mcq",
       "difficulty": "medium",
-      "id": "CH06-MCQ-0068"
+      "id": "CH06-MCQ-0068",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.9ના વારસાના ક્રમમાં Teacherનો સીધો સુપરક્લાસ કયો છે?",
@@ -1104,7 +1206,13 @@ window.CHAPTER_BANK["6"] = {
       "topic": "ખ્યાલ આધારિત",
       "type": "mcq",
       "difficulty": "medium",
-      "id": "CH06-MCQ-0069"
+      "id": "CH06-MCQ-0069",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "ઑબ્જેક્ટ આધારિત પ્રોગ્રામિંગ કયા સમયથી નવા સોફ્ટવેરના વિકાસની મુખ્ય પદ્ધતિ બન્યું?",
@@ -1329,7 +1437,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0084"
+      "id": "CH06-MCQ-0084",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં Personના મધ્યના નમૂનામાં કેટલાં લક્ષણો લખ્યાં છે?",
@@ -1344,7 +1458,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0085"
+      "id": "CH06-MCQ-0085",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં કયા વ્યવસાયવાળી વ્યક્તિનું શહેર સુરત છે?",
@@ -1359,7 +1479,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0086"
+      "id": "CH06-MCQ-0086",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં રાજકોટની વ્યક્તિ માટે કયો વ્યવસાય દર્શાવ્યો છે?",
@@ -1374,7 +1500,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0087"
+      "id": "CH06-MCQ-0087",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1 મુજબ જન્મતારીખના આધારે સૌથી નાની વયનું ઉદાહરણ કયું છે?",
@@ -1389,7 +1521,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0088"
+      "id": "CH06-MCQ-0088",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1 મુજબ સૌથી જૂની જન્મતારીખ કયા શહેરના ઉદાહરણ સાથે જોડાય છે?",
@@ -1404,7 +1542,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0089"
+      "id": "CH06-MCQ-0089",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં Female તરીકે દર્શાવેલાં ઉદાહરણોની સંખ્યા કેટલી છે?",
@@ -1419,7 +1563,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટ અને ક્લાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0090"
+      "id": "CH06-MCQ-0090",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "ક્લાસ-ડાયાગ્રામમાં ક્લાસ ઉપરાંત શું રજૂ થઈ શકે છે?",
@@ -1494,7 +1644,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસ-ડાયાગ્રામ",
       "type": "mcq",
-      "id": "CH06-MCQ-0095"
+      "id": "CH06-MCQ-0095",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-02.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.2"
+      },
+      "materialRequired": true
     },
     {
       "q": "Personની આકૃતિ 6.3માં પ્રારંભિક મૂલ્ય દર્શાવેલું એટ્રિબ્યૂટ કયું છે?",
@@ -1509,7 +1665,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસ-ડાયાગ્રામ",
       "type": "mcq",
-      "id": "CH06-MCQ-0096"
+      "id": "CH06-MCQ-0096",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં કયા એટ્રિબ્યૂટની આગળ અંગત દૃશ્યતાનું ચિહ્ન છે?",
@@ -1524,7 +1686,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસ-ડાયાગ્રામ",
       "type": "mcq",
-      "id": "CH06-MCQ-0097"
+      "id": "CH06-MCQ-0097",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં કેટલાં એટ્રિબ્યૂટ string પ્રકારનાં છે?",
@@ -1539,7 +1707,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસ-ડાયાગ્રામ",
       "type": "mcq",
-      "id": "CH06-MCQ-0098"
+      "id": "CH06-MCQ-0098",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં કઈ મેથડની સામે દલીલ કે રિટર્ન પ્રકાર લખેલો દેખાતો નથી?",
@@ -1554,7 +1728,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસ-ડાયાગ્રામ",
       "type": "mcq",
-      "id": "CH06-MCQ-0099"
+      "id": "CH06-MCQ-0099",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં શહેર બદલવાની મેથડમાં દલીલનું નામ કયું છે?",
@@ -1569,7 +1749,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસ-ડાયાગ્રામ",
       "type": "mcq",
-      "id": "CH06-MCQ-0100"
+      "id": "CH06-MCQ-0100",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "ક્લાસની આકૃતિ બનાવતી વખતે કયા સભ્યો બતાવવાનો સામાન્ય નિયમ પુસ્તક સમજાવે છે?",
@@ -1734,10 +1920,16 @@ window.CHAPTER_BANK["6"] = {
       "page": 119,
       "topic": "UML સંકેતલિપિ",
       "type": "mcq",
-      "id": "CH06-MCQ-0111"
+      "id": "CH06-MCQ-0111",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-04.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.4"
+      },
+      "materialRequired": true
     },
     {
-      "q": "આકૃતિ 6.4માં p1 માટે genderનું મૂલ્ય આકૃતિ 6.3ના પ્રારંભિક મૂલ્યની સામે કેવું છે?",
+      "q": "Person ક્લાસમાં genderનું પ્રારંભિક મૂલ્ય M છે. p1 ઑબ્જેક્ટ માટે gender = F સોંપવામાં આવે છે. બંને મૂલ્યોની સરખામણી કેવી છે?",
       "opts": [
         "બંનેમાં F છે",
         "p1માં M અને નમૂનામાં F છે",
@@ -1752,11 +1944,11 @@ window.CHAPTER_BANK["6"] = {
       "id": "CH06-MCQ-0112"
     },
     {
-      "q": "આકૃતિ 6.4નાં p1 અને p2ને આકૃતિ 6.6નાં p1 અને p2 સાથે સરખાવતાં નામોની જોડીમાં શું ધ્યાન રાખવું?",
+      "q": "એક ઉદાહરણમાં p1 = Mira અને p2 = Shyam છે; બીજા ઉદાહરણમાં p1 = Shyam અને p2 = Mira છે. નામોની ગોઠવણી વિશે શું કહી શકાય?",
       "opts": [
-        "બંને આકૃતિઓમાં p1 અને p2 માટે નામોની ગોઠવણી અલગ છે",
+        "બંને ઉદાહરણોમાં p1 અને p2 માટે નામોની ગોઠવણી અલગ છે",
         "બંનેમાં p1 માટે હંમેશાં Mira જ છે",
-        "બંને આકૃતિઓમાં p1 અને p2 ક્લાસનાં નામ છે",
+        "બંને ઉદાહરણોમાં p1 અને p2 ક્લાસનાં નામ છે",
         "બંનેમાં p2 માટે હંમેશાં Shyam જ છે"
       ],
       "ans": 0,
@@ -2199,7 +2391,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0142"
+      "id": "CH06-MCQ-0142",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "q": "બદલાયેલા Person ક્લાસમાં addrનો પ્રકાર શું છે?",
@@ -2229,7 +2427,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0144"
+      "id": "CH06-MCQ-0144",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.5ના ત્રણેય ક્લાસમાં કઈ મેથડનું નામ સરખું દેખાય છે?",
@@ -2244,7 +2448,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0145"
+      "id": "CH06-MCQ-0145",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6માં p1ના નામનો ઑબ્જેક્ટ કયો છે?",
@@ -2259,7 +2469,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0146"
+      "id": "CH06-MCQ-0146",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6માં n2 અને n1માંથી કયો નામભાગ જુદો છે?",
@@ -2274,7 +2490,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0147"
+      "id": "CH06-MCQ-0147",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6માં સહિયારા સરનામાનો પિનકોડ કયો છે?",
@@ -2289,7 +2511,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0148"
+      "id": "CH06-MCQ-0148",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6માં સહિયારા સરનામાની house કિંમત શું દર્શાવે છે?",
@@ -2304,7 +2532,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0149"
+      "id": "CH06-MCQ-0149",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6નાં કુલ પાંચ ઑબ્જેક્ટમાં Address ક્લાસના કેટલા ઇન્સ્ટન્સ છે?",
@@ -2319,7 +2553,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "સંપૂર્ણ અને ભાગ",
       "type": "mcq",
-      "id": "CH06-MCQ-0150"
+      "id": "CH06-MCQ-0150",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "એગ્રિગેશનમાં ભાગના જીવનકાળ વિશે શું સાચું છે?",
@@ -2364,7 +2604,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "કમ્પોઝિશન અને ઇન્હેરિટન્સ",
       "type": "mcq",
-      "id": "CH06-MCQ-0153"
+      "id": "CH06-MCQ-0153",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "q": "owner class માટે પુસ્તકમાં કયો પર્યાય આપ્યો છે?",
@@ -2409,7 +2655,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "કમ્પોઝિશન અને ઇન્હેરિટન્સ",
       "type": "mcq",
-      "id": "CH06-MCQ-0156"
+      "id": "CH06-MCQ-0156",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "q": "Teacher માટે Personના સભ્યો ઉપરાંત વિષયનું પ્રતિનિધિત્વ કયા એટ્રિબ્યૂટથી થાય છે?",
@@ -2544,10 +2796,16 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "ઇન્હેરિટન્સ",
       "type": "mcq",
-      "id": "CH06-MCQ-0165"
+      "id": "CH06-MCQ-0165",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
-      "q": "આકૃતિ 6.8ની સરખામણીમાં 6.9માં ઉમેરાયેલું મુખ્ય રચનાત્મક તત્ત્વ કયું છે?",
+      "q": "Person → Teacher અને Person → Employee → Teacher એમ બે વારસા રચનાઓ સરખાવતાં બીજી રચનામાં શું ઉમેરાયું છે?",
       "opts": [
         "બે Teacher ઑબ્જેક્ટ",
         "Personના ભાગ તરીકે Address",
@@ -2574,7 +2832,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "ઇન્હેરિટન્સ",
       "type": "mcq",
-      "id": "CH06-MCQ-0167"
+      "id": "CH06-MCQ-0167",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.9માં Teacher માટે lectureની દલીલોનો યોગ્ય ક્રમ કયો છે?",
@@ -2589,7 +2853,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "ઇન્હેરિટન્સ",
       "type": "mcq",
-      "id": "CH06-MCQ-0168"
+      "id": "CH06-MCQ-0168",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "પુસ્તક એરોપ્લેનનું ઉદાહરણ મલ્ટિપલ ઇન્હેરિટન્સ સાથે કેવી રીતે જોડે છે?",
@@ -2844,7 +3114,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટનું મોડેલ",
       "type": "mcq",
-      "id": "CH06-MCQ-0185"
+      "id": "CH06-MCQ-0185",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં કોઈ વ્યક્તિનું શહેર ઉમેરવાથી ક્લાસમાં નવું એટ્રિબ્યૂટ ઉમેરાય છે?",
@@ -2859,7 +3135,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટનું મોડેલ",
       "type": "mcq",
-      "id": "CH06-MCQ-0186"
+      "id": "CH06-MCQ-0186",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં 11-11-1990 દર્શાવતાં ઑબ્જેક્ટ માટે કઈ જોડણી યોગ્ય છે?",
@@ -2874,7 +3156,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "ઑબ્જેક્ટનું મોડેલ",
       "type": "mcq",
-      "id": "CH06-MCQ-0187"
+      "id": "CH06-MCQ-0187",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "Personના ખ્યાલને સમજાવવા આવરી લેવાયેલાં સામાન્ય અને વિશિષ્ટ તત્ત્વની યોગ્ય જોડી કઈ છે?",
@@ -2919,7 +3207,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "UML રચનાનું અર્થઘટન",
       "type": "mcq",
-      "id": "CH06-MCQ-0190"
+      "id": "CH06-MCQ-0190",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં કયા બે સભ્યો નામ પરથી શહેરની સ્થિતિ અને શહેર બદલવાના વર્તનને દર્શાવે છે?",
@@ -2934,7 +3228,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "UML રચનાનું અર્થઘટન",
       "type": "mcq",
-      "id": "CH06-MCQ-0191"
+      "id": "CH06-MCQ-0191",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં કયા પ્રકારની કિંમત ધરાવતા ક્ષેત્ર માટે જુદા પૂર્ણાંકોમાંથી તારીખ સ્વીકારતી મેથડ દર્શાવી છે?",
@@ -2949,7 +3249,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "UML રચનાનું અર્થઘટન",
       "type": "mcq",
-      "id": "CH06-MCQ-0192"
+      "id": "CH06-MCQ-0192",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "name : string ઉદાહરણમાંથી પ્રારંભિક નામ વિશે કયું તારણ લઈ શકાય?",
@@ -3069,7 +3375,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 119,
       "topic": "UML સંકેતલિપિ",
       "type": "mcq",
-      "id": "CH06-MCQ-0200"
+      "id": "CH06-MCQ-0200",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-04.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.4"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.4માં બંને ઑબ્જેક્ટની birthdate કિંમતની તુલનામાં કયું વિધાન સાચું છે?",
@@ -3084,7 +3396,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 119,
       "topic": "UML સંકેતલિપિ",
       "type": "mcq",
-      "id": "CH06-MCQ-0201"
+      "id": "CH06-MCQ-0201",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-04.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.4"
+      },
+      "materialRequired": true
     },
     {
       "q": "બૅલેન્સને private રાખવા છતાં તે વાંચવાની જાહેર મેથડ આપવાનો લાભ કયો છે?",
@@ -3384,10 +3702,16 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "ભાગોનું મોડેલ",
       "type": "mcq",
-      "id": "CH06-MCQ-0221"
+      "id": "CH06-MCQ-0221",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
-      "q": "આકૃતિમાં adr1નો સંદર્ભ માત્ર p1થી દૂર કરીએ ત્યારે p2 વિશે શું સાચું છે?",
+      "q": "p1 અને p2 બંને adr1 સરનામાના ઑબ્જેક્ટને સંદર્ભે છે. માત્ર p1ની કડી દૂર કરીએ ત્યારે p2 વિશે શું સાચું છે?",
       "opts": [
         "p2નું Name પણ ફરજિયાત દૂર થાય છે",
         "p2ની જોડાણ ઓળખ ફરજિયાત p1 બને છે",
@@ -3429,7 +3753,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "સંબંધના નિયમો",
       "type": "mcq",
-      "id": "CH06-MCQ-0224"
+      "id": "CH06-MCQ-0224",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "q": "વ્યક્તિ માટે અલગ Name ઑબ્જેક્ટ રાખવાની શરત અને એક Address વહેંચવાની શરતની યોગ્ય જોડી કઈ છે?",
@@ -3549,7 +3879,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "વારસાનું મોડેલ",
       "type": "mcq",
-      "id": "CH06-MCQ-0232"
+      "id": "CH06-MCQ-0232",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "Teacherથી Employee જોડાણનું ત્રિકોણ Teacher તરફ ફેરવીએ તો શું સૂચવાશે?",
@@ -4029,7 +4365,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "ભાગોની રચના",
       "type": "mcq",
-      "id": "CH06-MCQ-0264"
+      "id": "CH06-MCQ-0264",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "હીરો Personને બદલે Address તરફ મૂકીએ તો કયો ખોટો અર્થ દેખાય?",
@@ -4074,7 +4416,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 123,
       "topic": "સંબંધનું વાંચન",
       "type": "mcq",
-      "id": "CH06-MCQ-0267"
+      "id": "CH06-MCQ-0267",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-07.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.7"
+      },
+      "materialRequired": true
     },
     {
       "q": "Employeeનું basicPay શું Personને વારસામાં પાછું મળે છે?",
@@ -4209,7 +4557,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "આકૃતિ 6.1નું વાંચન",
       "type": "mcq",
-      "id": "CH06-MCQ-0276"
+      "id": "CH06-MCQ-0276",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1ના Abhay ઑબ્જેક્ટનો વ્યવસાય કયા મૂલ્યથી દર્શાવેલો છે?",
@@ -4224,7 +4578,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "આકૃતિ 6.1નું વાંચન",
       "type": "mcq",
-      "id": "CH06-MCQ-0277"
+      "id": "CH06-MCQ-0277",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.1માં ‘Person’થી વ્યક્તિઓ તરફ દોરેલી રેખાઓનો હેતુ કયો છે?",
@@ -4239,7 +4599,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 117,
       "topic": "આકૃતિ 6.1નું વાંચન",
       "type": "mcq",
-      "id": "CH06-MCQ-0278"
+      "id": "CH06-MCQ-0278",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-01.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.1"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.2 મુજબ નામ પછી ડેટા-ટાઇપ અને શરૂઆતની કિંમત ધરાવતી સંકેતલિપિ કયા સભ્યને લાગુ પડે છે?",
@@ -4254,7 +4620,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસની UML રજૂઆત",
       "type": "mcq",
-      "id": "CH06-MCQ-0279"
+      "id": "CH06-MCQ-0279",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-02.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.2"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં Person ક્લાસની મેથડ કેટલી દર્શાવેલી છે?",
@@ -4269,7 +4641,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસની UML રજૂઆત",
       "type": "mcq",
-      "id": "CH06-MCQ-0280"
+      "id": "CH06-MCQ-0280",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.3માં professionને display સાથે નીચેના ખાનામાં મૂકવાથી કઈ ભૂલ થાય?",
@@ -4284,7 +4662,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 118,
       "topic": "ક્લાસની UML રજૂઆત",
       "type": "mcq",
-      "id": "CH06-MCQ-0281"
+      "id": "CH06-MCQ-0281",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-03.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.3"
+      },
+      "materialRequired": true
     },
     {
       "q": "દૃશ્યતા વગર લખાયેલ name : string પરથી nameને public ગણાવી શકાય?",
@@ -4329,7 +4713,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 119,
       "topic": "લખાણમાંથી ઘોષણા",
       "type": "mcq",
-      "id": "CH06-MCQ-0284"
+      "id": "CH06-MCQ-0284",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-04.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.4"
+      },
+      "materialRequired": true
     },
     {
       "q": "p1 અને p2નાં મૂલ્યો બતાવતાં વિભાગમાં સમાન ચિહ્નનો ઉપયોગ શા માટે થાય છે?",
@@ -4434,7 +4824,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિનો વિગતવાર અભ્યાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0291"
+      "id": "CH06-MCQ-0291",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.5માં Address પાસે display ઉપરાંત કઈ મેથડ છે?",
@@ -4449,7 +4845,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિનો વિગતવાર અભ્યાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0292"
+      "id": "CH06-MCQ-0292",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-05.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.5"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6માં જોડાણની રેખા કાઢી નાંખીએ તો કઈ માહિતી માત્ર adr1 બૉક્સ વાંચવાથી નક્કી નહીં થાય?",
@@ -4464,7 +4866,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિનો વિગતવાર અભ્યાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0293"
+      "id": "CH06-MCQ-0293",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.6માં Name ઑબ્જેક્ટની સંખ્યા અને Person ઑબ્જેક્ટની સંખ્યાનો સંબંધ કેવો છે?",
@@ -4479,10 +4887,16 @@ window.CHAPTER_BANK["6"] = {
       "page": 122,
       "topic": "આકૃતિનો વિગતવાર અભ્યાસ",
       "type": "mcq",
-      "id": "CH06-MCQ-0294"
+      "id": "CH06-MCQ-0294",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-06.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.6"
+      },
+      "materialRequired": true
     },
     {
-      "q": "ભાગ ક્લાસ અને તેના ઑબ્જેક્ટ વચ્ચેનો ભેદ આકૃતિ 6.6–6.7માં કઈ જોડીથી દેખાય છે?",
+      "q": "Personના સરનામા માટે Address નામનો ક્લાસ અને adr1 નામનો તેનો ઑબ્જેક્ટ બનાવ્યો છે. ક્લાસ અને તેના ઑબ્જેક્ટની જોડી કઈ છે?",
       "opts": [
         "n1 અને n2",
         "p1 અને p2",
@@ -4524,7 +4938,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "વારસાની રચના",
       "type": "mcq",
-      "id": "CH06-MCQ-0297"
+      "id": "CH06-MCQ-0297",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-08.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.8"
+      },
+      "materialRequired": true
     },
     {
       "q": "આકૃતિ 6.9માં basicPay અને computeSalary વચ્ચે કયો સંબંધ દેખાય છે?",
@@ -4539,7 +4959,13 @@ window.CHAPTER_BANK["6"] = {
       "page": 124,
       "topic": "વારસાની રચના",
       "type": "mcq",
-      "id": "CH06-MCQ-0298"
+      "id": "CH06-MCQ-0298",
+      "material": {
+        "type": "image",
+        "src": "assets/questions/ch06-figure-09.jpg",
+        "alt": "પાઠ્યપુસ્તકની આકૃતિ 6.9"
+      },
+      "materialRequired": true
     },
     {
       "q": "એક બાળકને માતા તથા પિતા પાસેથી લાક્ષણિકતાઓ મળવાનું પુસ્તકનું ઉદાહરણ શું સ્પષ્ટ કરે છે?",

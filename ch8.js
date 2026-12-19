@@ -483,7 +483,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0030"
     },
     {
-      "q": "આકૃતિ 8.1માં RoomDemo ચાલે ત્યારે Roomની મેથડોને કયા દ્વારા બોલાવવામાં આવે છે?",
+      "q": "નીચેના RoomDemo કોડમાં Roomની મેથડ કયા દ્વારા બોલાવવામાં આવે છે?",
       "opts": [
         "Roomના રેફરન્સ દ્વારા",
         "javacના argument તરીકે",
@@ -491,12 +491,17 @@ window.CHAPTER_BANK["8"] = {
         "પેકેજનું નામ વડે"
       ],
       "ans": 0,
-      "h": "r1 અને r2 યોગ્ય પ્રાપ્તકર્તા આપે છે.",
+      "h": "Roomના રેફરન્સ r દ્વારા મેથડ બોલાવવામાં આવે છે.",
       "page": 168,
       "topic": "જવાબદારી અને ડિફૉલ્ટ સ્થિતિ",
       "type": "mcq",
       "category": "theory",
-      "id": "CH08-MCQ-0031"
+      "id": "CH08-MCQ-0031",
+      "material": {
+        "type": "code",
+        "text": "Room r = new Room();\nr.area();"
+      },
+      "materialRequired": true
     },
     {
       "q": "બંને રૂમના fields શૂન્યથી શરૂ થાય એથી શું સાબિત થતું નથી?",
@@ -915,7 +920,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0057"
     },
     {
-      "q": "આકૃતિ 8.2માં તીરનો હેતુ શું છે?",
+      "q": "નીચેની સંદર્ભ રચનામાં તીરનો હેતુ શું છે?",
       "opts": [
         "r1 અને r2 કયા ઑબ્જેક્ટને સંદર્ભે છે તે બતાવવું",
         "ક્લાસના બે પરત પ્રકાર બતાવવા",
@@ -928,7 +933,12 @@ window.CHAPTER_BANK["8"] = {
       "topic": "કન્સ્ટ્રક્ટર કૉલ અને ઓળખ",
       "type": "mcq",
       "category": "theory",
-      "id": "CH08-MCQ-0058"
+      "id": "CH08-MCQ-0058",
+      "material": {
+        "type": "code",
+        "text": "r1 ──→ Room object A\nr2 ──→ Room object B"
+      },
+      "materialRequired": true
     },
     {
       "q": "બે અલગ new Room()ની સ્થિતિમાં માપનો સંગ્રહ કેવો છે?",
@@ -1875,7 +1885,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0117"
     },
     {
-      "q": "આકૃતિ 8.5માં 25 છપાતું દેખાય છે. તેને અવિભાજ્ય ગણવું ખોટું કેમ છે?",
+      "q": "નીચેની ભાજક કસોટી n = 25ને અવિભાજ્ય માને તો તે કેમ ખોટું છે?",
       "opts": [
         "25 સમ સંખ્યા છે",
         "25 માટે int માન્ય નથી",
@@ -1888,7 +1898,12 @@ window.CHAPTER_BANK["8"] = {
       "topic": "static પદ્ધતિની પસંદગી",
       "type": "mcq",
       "category": "practical",
-      "id": "CH08-MCQ-0118"
+      "id": "CH08-MCQ-0118",
+      "material": {
+        "type": "code",
+        "text": "int last = 5;\nfor (int i = 3; i < last; i += 2) {\n    if (25 % i == 0) prime = false;\n}"
+      },
+      "materialRequired": true
     },
     {
       "q": "Primeની static મેથડનું પરિણામ અને callerમાં System.outનો ઉપયોગ અલગ શા માટે ઉપયોગી છે?",
@@ -2307,7 +2322,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0144"
     },
     {
-      "q": "આકૃતિ 8.6ના કોડ અનુસાર કસ્ટમ ચિહ્ન અને સંખ્યા આપવાનો સાચો argument ક્રમ કયો છે?",
+      "q": "નીચેની મેથડને બોલાવતી વખતે argumentનો ક્રમ કયો છે?",
       "opts": [
         "char પછી char",
         "double પછી int",
@@ -2320,7 +2335,12 @@ window.CHAPTER_BANK["8"] = {
       "topic": "PrintLine અને કન્સ્ટ્રક્ટર",
       "type": "mcq",
       "category": "theory",
-      "id": "CH08-MCQ-0145"
+      "id": "CH08-MCQ-0145",
+      "material": {
+        "type": "code",
+        "text": "void printLine(char ch, int n) { /* ... */ }"
+      },
+      "materialRequired": true
     },
     {
       "q": "કન્સ્ટ્રક્ટરને સામાન્ય મેથડથી નામના આધારે કેવી રીતે ઓળખી શકાય?",
@@ -2883,7 +2903,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0180"
     },
     {
-      "q": "આકૃતિ 8.8માં explicit ખાલી Room() અને ચાર દલીલના સ્વરૂપમાં કુલ બારીઓ પર શું ફરક થાય છે?",
+      "q": "નીચેના બે કન્સ્ટ્રક્ટર કુલ બારીઓની ગણતરીમાં કેવી રીતે અલગ છે?",
       "opts": [
         "ખાલી body કુલમાં ફાળો આપતી નથી અને ચાર દલીલનું સ્વરૂપ પ્રાપ્ત n ઉમેરે છે",
         "ચાર દલીલનું સ્વરૂપ totalને અવગણે છે",
@@ -2896,7 +2916,12 @@ window.CHAPTER_BANK["8"] = {
       "topic": "શરૂઆતની વિવિધ રીતો",
       "type": "mcq",
       "category": "practical",
-      "id": "CH08-MCQ-0181"
+      "id": "CH08-MCQ-0181",
+      "material": {
+        "type": "code",
+        "text": "Room() { }\nRoom(int l, int w, int h, int n) {\n    totalWindows += n;\n}"
+      },
+      "materialRequired": true
     },
     {
       "q": "સૌથી વ્યાપક સભ્ય દૃશ્યતા કઈ છે?",
@@ -3331,7 +3356,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0208"
     },
     {
-      "q": "આકૃતિ 8.10માં બહારથી rect2.length લખતાં ભૂલ કયા તબક્કે મળે છે?",
+      "q": "Rectangleની બહાર rect2.length વાંચતાં કયા તબક્કે ભૂલ મળે છે?",
       "opts": [
         "માત્ર પ્રિન્ટ કરતી વખતે",
         "કમ્પાઇલ વખતે",
@@ -3344,7 +3369,12 @@ window.CHAPTER_BANK["8"] = {
       "topic": "privateની તપાસ",
       "type": "mcq",
       "category": "theory",
-      "id": "CH08-MCQ-0209"
+      "id": "CH08-MCQ-0209",
+      "material": {
+        "type": "code",
+        "text": "class Rectangle { private int length; }"
+      },
+      "materialRequired": true
     },
     {
       "q": "RectangleVisibility1 અને Rectangle એક જ સોર્સમાં હોવા છતાં private field કેમ બહારથી બંધ છે?",
@@ -3475,7 +3505,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0217"
     },
     {
-      "q": "આકૃતિની compiler ભૂલ length has private access in Rectangle હોય ત્યારે કઈ બાબત પહેલેથી જાણી શકાય છે?",
+      "q": "Java કમ્પાઇલર length has private access in Rectangle એવો સંદેશ આપે ત્યારે કઈ બાબત જાણી શકાય છે?",
       "opts": [
         "આ expressionનું field નામ ઓળખાયું પરંતુ callerને સીધો પ્રવેશ નથી",
         "કન્સ્ટ્રક્ટરના arguments ખોટા છે",
@@ -4099,7 +4129,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0256"
     },
     {
-      "q": "આકૃતિ 8.13માં વારસાનું તીર કયા ક્લાસ તરફ દર્શાવે છે?",
+      "q": "class Classroom extends Room માં વારસો દર્શાવતું UML તીર કયા ક્લાસ તરફ હોય છે?",
       "opts": [
         "Classroom",
         "બંને તરફ",
@@ -4211,7 +4241,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0263"
     },
     {
-      "q": "આકૃતિ 8.14માં Classroom instance પાસે વધારાનાં fields હોવા છતાં Roomના માપ ક્યાં છે?",
+      "q": "Classroom ક્લાસ Roomનો વારસો મેળવે છે અને બેઠક માટે વધારાનાં fields ધરાવે છે. Roomના instance fields ક્યાં સંગ્રહાય છે?",
       "opts": [
         "એ જ Classroom instanceમાં વારસાગત સ્થિતિનો ભાગ છે",
         "r1 નામના અલગ Room instanceમાં જ",
@@ -4339,7 +4369,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0271"
     },
     {
-      "q": "આકૃતિ 8.14માં cr1ની બેઠક સંબંધિત fields Room r1માં ઉમેરાય છે?",
+      "q": "Room r1 = new Room(); અને Classroom cr1 = new Classroom(); હોય ત્યારે Classroomનાં વધારાનાં બેઠક fields r1માં ઉમેરાય છે?",
       "opts": [
         "હા, JVM નવા fields તમામ classesને આપે છે",
         "ના, r1 સામાન્ય Room instance છે",
@@ -4723,7 +4753,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0295"
     },
     {
-      "q": "આકૃતિ 8.15માં 21 બૅન્ચે પ્રતિ બૅન્ચ 3 બેઠક હોય તો કુલ શું છે?",
+      "q": "એક વર્ગખંડમાં 21 બૅન્ચ છે અને દરેક બૅન્ચ પર 3 વિદ્યાર્થીઓ બેસી શકે છે. કુલ બેઠક કેટલી?",
       "opts": [
         "84",
         "63",
@@ -4883,7 +4913,7 @@ window.CHAPTER_BANK["8"] = {
       "id": "CH08-MCQ-0305"
     },
     {
-      "q": "આકૃતિ 8.16માં compiler કયા બે માપ અંગે private ભૂલ બતાવે છે?",
+      "q": "નીચેના Room ક્લાસના બે private માપને અન્ય ક્લાસમાંથી સીધાં વાંચતાં કયા બે માપ માટે ભૂલ આવે છે?",
       "opts": [
         "totWindows અને height",
         "length અને width",
@@ -4896,7 +4926,12 @@ window.CHAPTER_BANK["8"] = {
       "topic": "વારસામાં પ્રવેશ",
       "type": "mcq",
       "category": "practical",
-      "id": "CH08-MCQ-0306"
+      "id": "CH08-MCQ-0306",
+      "material": {
+        "type": "code",
+        "text": "class Room {\n    private int length;\n    private int width;\n}"
+      },
+      "materialRequired": true
     },
     {
       "q": "Roomનાં fieldsને protected કરતાં એ જ ઉદાહરણમાં Classroom તેમને કેમ વાંચી શકે?",

@@ -576,15 +576,15 @@
 
 <footer>GSEB ધોરણ 12 કમ્પ્યુટર અધ્યયન (ગુજરાતી માધ્યમ) • Single Attempt, Auto-Resume &amp; Live Google Sheet</footer>
 
-<script src="ch1.js"></script>
+<script src="ch1.js?v=20261219-4"></script>
 <script src="ch2.js"></script>
 <script src="ch3.js"></script>
 <script src="ch4.js"></script>
 <script src="ch5.js"></script>
-<script src="ch6.js"></script>
-<script src="ch7.js"></script>
-<script src="ch8.js"></script>
-<script src="ch9.js"></script>
+<script src="ch6.js?v=20261219-4"></script>
+<script src="ch7.js?v=20261219-4"></script>
+<script src="ch8.js?v=20261219-4"></script>
+<script src="ch9.js?v=20261219-4"></script>
 <script src="ch10.js"></script>
 <script src="ch11.js"></script>
 <script src="ch12.js"></script>
@@ -675,7 +675,7 @@
   function hasValidQuestionMaterial(item) {
     const m = item.material;
     const hasText = value => typeof value === "string" && value.trim().length > 0;
-    if (!m) return !item.materialRequired;
+    if (!m) return !item.materialRequired && !/(?:આકૃતિ|કોડલિસ્ટિંગ|કોષ્ટક)\s*[૦-૯0-9]+\s*[.\-]\s*[૦-૯0-9]+|(?:પુસ્તકની|પુસ્તકના|નીચેની|ઉપરની)\s*આકૃતિ|ઉપરોક્ત|આપેલા પ્રોગ્રામ|દર્શાવેલા આઉટપુટ/u.test(item.q || "");
     if (m.type === "code") return hasText(m.text);
     if (m.type === "image") {
       return typeof m.src === "string" &&
@@ -732,6 +732,8 @@
         <input type="checkbox" ${checked} onchange="togglePickedId('${it.id}', this.checked)" />
         <div>
           <strong>${it.id.replace("_", " #")}:</strong> ${escapeHtml(it.q)}
+          ${renderQuestionMaterial(it)}
+          ${!hasValidQuestionMaterial(it) ? `<span style="color:#b91c1c">જરૂરી સામગ્રી અધૂરી છે.</span>` : ""}
           <span class="picker-ans">✓ જવાબ: ${escapeHtml(ansText)}</span>
         </div>
       </label>`;
@@ -786,7 +788,7 @@
       return;
     }
 
-    if (selected.some(item => item.material || item.materialRequired)) {
+    if (selected.some(item => !hasValidQuestionMaterial(item) || item.material || item.materialRequired)) {
       const materialError = await questionMaterialError(selected);
       if (materialError) {
         alert(materialError);
@@ -1029,10 +1031,12 @@
     document.getElementById("resumeBox").classList.add("hidden");
   }
 
-  function resumeQuiz() {
+  async function resumeQuiz() {
     try {
       const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
       if (!saved) return;
+      const materialError = await questionMaterialError(saved.questions);
+      if (materialError) { alert(materialError); return; }
       studentName = saved.studentName;
       studentRoll = saved.studentRoll;
       questions = saved.questions;
@@ -1147,7 +1151,7 @@
     btn.textContent = "ટેસ્ટ શરૂ કરો →";
 
     const selectedRaw = selectQuestionsForTest();
-    if (selectedRaw.some(item => item.material || item.materialRequired)) {
+    if (selectedRaw.some(item => !hasValidQuestionMaterial(item) || item.material || item.materialRequired)) {
       btn.disabled = true;
       const materialError = await questionMaterialError(selectedRaw);
       btn.disabled = false;
@@ -1169,7 +1173,8 @@
         opts: shuffledOpts.map(o => o.text),
         ans: shuffledOpts.findIndex(o => o.isCorrect),
         h: item.h,
-        material: item.material
+        material: item.material,
+        materialRequired: item.materialRequired
       };
     });
     answers = new Array(questions.length).fill(null);
