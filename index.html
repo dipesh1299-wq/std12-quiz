@@ -161,6 +161,17 @@
       border-bottom: 1px solid #f1f5f9; font-size: 13px; cursor: pointer; line-height: 1.45;
     }
     .picker-item:last-child { border-bottom: none; }
+    .question-material { margin: 8px 0; font-size: 0.92em; }
+    .question-material pre { margin: 0; padding: 8px; border: 1px solid #94a3b8;
+      white-space: pre-wrap; overflow-wrap: anywhere; font-size: inherit; tab-size: 4; }
+    .question-material img { display: block; max-width: 100%; max-height: 330px; width: auto; height: auto; }
+    .question-material table { border-collapse: collapse; width: 100%; }
+    .question-material th, .question-material td { border: 1px solid #94a3b8; padding: 4px 6px; overflow-wrap: anywhere; }
+    .question-material figcaption { margin-top: 4px; }
+    @media print {
+      .question-material, .question-material tr { break-inside: avoid; page-break-inside: avoid; }
+      .question-material img { max-height: 65mm; }
+    }
     .picker-item:hover { background: #eff6ff; }
     .picker-item input[type="checkbox"] {
       width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary);
@@ -349,6 +360,7 @@
     </div>
     <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
     <div id="questionText" class="question-text"></div>
+    <div id="questionMaterial"></div>
     <div id="optionsBox" class="options"></div>
     <div id="quizError" class="error-box hidden"></div>
     <div class="nav-row">
@@ -660,6 +672,52 @@
     }
   }
 
+  function hasValidQuestionMaterial(item) {
+    const m = item.material;
+    const hasText = value => typeof value === "string" && value.trim().length > 0;
+    if (!m) return !item.materialRequired;
+    if (m.type === "code") return hasText(m.text);
+    if (m.type === "image") {
+      return typeof m.src === "string" &&
+        /^assets\/questions\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp)$/.test(m.src) &&
+        hasText(m.alt);
+    }
+    if (m.type === "table") {
+      return Array.isArray(m.headers) && m.headers.length > 0 && m.headers.every(hasText) &&
+        Array.isArray(m.rows) && m.rows.length > 0 &&
+        m.rows.every(row => Array.isArray(row) && row.length === m.headers.length && row.every(hasText));
+    }
+    return false;
+  }
+
+  function renderQuestionMaterial(item) {
+    const m = item.material;
+    if (!m || !hasValidQuestionMaterial(item)) return "";
+    if (m.type === "code") return `<div class="question-material"><pre><code>${escapeHtml(m.text)}</code></pre></div>`;
+    if (m.type === "image") {
+      const caption = m.caption ? `<figcaption>${escapeHtml(m.caption)}</figcaption>` : "";
+      return `<figure class="question-material"><img src="${escapeHtml(m.src)}" alt="${escapeHtml(m.alt)}">${caption}</figure>`;
+    }
+    const headings = m.headers.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("");
+    const rows = m.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
+    return `<div class="question-material"><table><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  async function questionMaterialError(items) {
+    const invalid = items.filter(item => !hasValidQuestionMaterial(item));
+    const imageLoads = new Map();
+    await Promise.all(items.filter(item => item.material?.type === "image" && hasValidQuestionMaterial(item)).map(async item => {
+      const path = item.material.src;
+      if (!imageLoads.has(path)) {
+        const image = new Image();
+        image.src = path;
+        imageLoads.set(path, image.decode().then(() => true, () => false));
+      }
+      if (!(await imageLoads.get(path))) invalid.push(item);
+    }));
+    return invalid.length ? `પ્રશ્ન માટે જરૂરી સામગ્રી અધૂરી છે (${invalid.map(item => item.id.replace("_", " #")).join(", ")}).` : "";
+  }
+
   function renderManualPickerList() {
     const chKey = document.getElementById("adminChapter").value || "1";
     const pool = getPoolForChapterKey(chKey);
@@ -705,7 +763,7 @@
     renderManualPickerList();
   }
 
-  function printCurrentTestPaper() {
+  async function printCurrentTestPaper() {
     const chKey = document.getElementById("adminChapter").value || "1";
     const pool = getPoolForChapterKey(chKey);
     const mode = document.getElementById("adminQuestionMode").value;
@@ -726,6 +784,14 @@
     if (selected.length === 0) {
       alert("પ્રિન્ટ કરવા માટે ઓછામાં ઓછો 1 પ્રશ્ન પસંદ કરો.");
       return;
+    }
+
+    if (selected.some(item => item.material || item.materialRequired)) {
+      const materialError = await questionMaterialError(selected);
+      if (materialError) {
+        alert(materialError);
+        return;
+      }
     }
 
     const fontSize = Number(document.getElementById("printFontSize").value) || 13;
@@ -782,6 +848,7 @@
         <div class="print-q-wrap ${cols === '2' ? 'two-col' : ''}" style="font-size:${fontSize}px;">
           ${st.items.map((it, i) => `<div class="print-q">
             <strong>${i + 1}. ${escapeHtml(it.q)}</strong>
+            ${renderQuestionMaterial(it)}
             <div class="print-opts" style="font-size:${Math.max(10, fontSize - 0.5)}px;">
               ${it.opts.map((o, oi) => `<div>(${labels[oi]}) ${escapeHtml(o)}</div>`).join("")}
             </div>
@@ -820,7 +887,16 @@
       <span>ધોરણ 12 કમ્પ્યુટર અધ્યયન (GSEB)</span>
     </div>`;
 
-    document.getElementById("printArea").innerHTML = pHtml;
+    const printArea = document.getElementById("printArea");
+    printArea.innerHTML = pHtml;
+    if (selected.some(item => item.material?.type === "image")) {
+      try {
+        await Promise.all(Array.from(printArea.querySelectorAll(".question-material img"), image => image.decode()));
+      } catch {
+        alert("પ્રિન્ટ માટે જરૂરી આકૃતિ ખૂલી શકી નથી.");
+        return;
+      }
+    }
     window.print();
   }
 
@@ -1070,10 +1146,20 @@
     btn.disabled = false;
     btn.textContent = "ટેસ્ટ શરૂ કરો →";
 
+    const selectedRaw = selectQuestionsForTest();
+    if (selectedRaw.some(item => item.material || item.materialRequired)) {
+      btn.disabled = true;
+      const materialError = await questionMaterialError(selectedRaw);
+      btn.disabled = false;
+      if (materialError) {
+        err.textContent = materialError + " શિક્ષકનો સંપર્ક કરો.";
+        err.classList.remove("hidden");
+        return;
+      }
+    }
+
     studentName = name;
     studentRoll = String(rollNum);
-
-    const selectedRaw = selectQuestionsForTest();
     questions = selectedRaw.map(item => {
       const indexedOpts = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
       const shuffledOpts = shuffle(indexedOpts);
@@ -1082,7 +1168,8 @@
         q: item.q,
         opts: shuffledOpts.map(o => o.text),
         ans: shuffledOpts.findIndex(o => o.isCorrect),
-        h: item.h
+        h: item.h,
+        material: item.material
       };
     });
     answers = new Array(questions.length).fill(null);
@@ -1151,6 +1238,7 @@
     document.getElementById("qCounter").textContent = `પ્રશ્ન ${currentIdx + 1} / ${questions.length} (જવાબ: ${doneCount})`;
     document.getElementById("progressFill").style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
     document.getElementById("questionText").textContent = `${currentIdx + 1}. ${item.q}`;
+    document.getElementById("questionMaterial").innerHTML = renderQuestionMaterial(item);
     document.getElementById("quizError").classList.add("hidden");
 
     const box = document.getElementById("optionsBox");
@@ -1284,6 +1372,7 @@
       const userAns = answers[i] !== null ? escapeHtml(q.opts[answers[i]]) : "જવાબ આપેલ નથી";
       return `<div class="review-item ${ok ? 'ok' : 'bad'}">
         <strong>${i + 1}. ${escapeHtml(q.q)}</strong><br/>
+        ${renderQuestionMaterial(q)}
         <span style="font-size:14px;">તમારો જવાબ: ${userAns} ${ok ? '✅' : '❌'}</span><br/>
         ${!ok ? `<span style="font-size:14px;color:var(--success);font-weight:600;">સાચો જવાબ: ${escapeHtml(q.opts[q.ans])}</span>` : ''}
         <div class="hint"><strong>હિન્ટ:</strong> ${escapeHtml(q.h)}</div>
@@ -1354,6 +1443,25 @@
       })()
     };
     const status = document.getElementById("adminStatus");
+    if (newCfg.testActive === "ON") {
+      let candidates = getPoolForChapterKey(newCfg.activeChapters);
+      const mode = newCfg.questionMode;
+      if (mode.startsWith("manual:")) candidates = candidates.filter(item => manualSelectedIds.has(item.id));
+      if (mode.startsWith("set")) {
+        const start = (Number(mode.slice(3)) - 1) * 50;
+        candidates = candidates.slice(start, start + 50);
+      }
+      if (mode.startsWith("range:")) {
+        const [from, to] = mode.slice(6).split("-").map(Number);
+        candidates = candidates.slice(Math.max(1, from) - 1, to);
+      }
+      const materialError = await questionMaterialError(candidates);
+      if (materialError) {
+        status.textContent = materialError;
+        status.classList.remove("hidden");
+        return;
+      }
+    }
     status.textContent = "Google Sheet માં લાઈવ સેવ થઈ રહ્યું છે...";
     status.classList.remove("hidden");
 
